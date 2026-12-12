@@ -4,7 +4,7 @@
 > *Discover experiences. Find your people. Make memories.*
 
 [![Backend Tests](https://img.shields.io/badge/Backend%20Tests-48%20Passed%20(97%25%20cov)-brightgreen)]()
-[![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-18%20Passed-brightgreen)]()
+[![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-21%20Passed-brightgreen)]()
 [![Stack](https://img.shields.io/badge/Stack-FastAPI%20%7C%20PostgreSQL%20%7C%20React%20%7C%20Tailwind-8155E8)]()
 [![Workflow](https://img.shields.io/badge/TDD-Red--Green--Refactor-blueviolet)]()
 
@@ -46,7 +46,7 @@ A full-stack **Event Discovery & Ticket Booking Platform** built using strict **
 - **Homepage & Event Discovery**: Hero section with interactive 3D digital ticket pass, white search/filter card with active filter chips, Grid/List view toggle, sorting controls, pastel category cards, Featured Event spotlight, and Why Choose Us highlights.
 - **Event Details & Digital Pass Booking**: Dedicated `/events/:id` landing page with sticky desktop booking card, mobile bottom CTA, wishlist bookmarking, share-link copy, purple progress indicator (**1. Select & Review → 2. Digital Pass**), and `#EVT-<id>` confirmation pass.
 - **Personal Ticket Hub (`/my-bookings`)**: Filterable tabs (**All Bookings**, **Upcoming Tickets**, **Past & Cancelled**, **Saved Events**) with future-only **Cancel** controls.
-- **Admin Studio (`/admin`)**: Real-data KPI cards, category distribution mix, event CRUD modal, delete controls, and inline **+ Add** seat capacity controls.
+- **Admin Studio (`/admin`)**: Strictly isolated admin-only workspace (attendee/booking pages and links hidden and redirected to `/admin`) organized into three dedicated tabs (**Events & Inventory**, **Seat Capacity**, **Analytics & Schedule**) with KPI cards, event CRUD modal, safe delete confirmation, `+10`/`+25`/`+50` quick restock, category distribution, and upcoming schedule view.
 
 ---
 
@@ -190,7 +190,7 @@ Open `http://localhost:5173` in your browser.
 cd backend
 .\.venv\Scripts\pytest.exe --cov=app --cov-report=term-missing
 
-# Frontend (18 tests across 8 files + TypeScript & Vite production build)
+# Frontend (21 tests across 8 files + TypeScript & Vite production build)
 cd frontend
 npm test
 npm run build

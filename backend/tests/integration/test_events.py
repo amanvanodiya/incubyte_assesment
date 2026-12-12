@@ -278,3 +278,43 @@ def test_update_event_requires_admin_and_returns_404_when_missing(
         headers=admin_headers,
     )
     assert missing.status_code == 404
+
+
+def test_delete_event_succeeds_for_admin_and_removes_event(
+    client: TestClient,
+    admin_headers: dict[str, str],
+    user_headers: dict[str, str],
+) -> None:
+    """DELETE /api/events/{id} removes the event for admin users."""
+    created = client.post(
+        "/api/events",
+        json={
+            "event_code": "DEL-01",
+            "name": "Temporary Event",
+            "venue": "Hall C",
+            "category": "theatre",
+            "date_time": _future_iso(8),
+            "ticket_price": 35.00,
+            "seats_available": 60,
+        },
+        headers=admin_headers,
+    ).json()
+
+    deleted = client.delete(f"/api/events/{created['id']}", headers=admin_headers)
+    assert deleted.status_code == 204
+
+    events = client.get("/api/events", headers=user_headers).json()
+    assert all(e["id"] != created["id"] for e in events)
+
+
+def test_delete_event_requires_admin_and_returns_404_when_missing(
+    client: TestClient,
+    admin_headers: dict[str, str],
+    user_headers: dict[str, str],
+) -> None:
+    """Non-admin users receive 403 and missing event IDs return 404."""
+    forbidden = client.delete("/api/events/99999", headers=user_headers)
+    assert forbidden.status_code == 403
+
+    missing = client.delete("/api/events/99999", headers=admin_headers)
+    assert missing.status_code == 404

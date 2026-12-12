@@ -134,4 +134,64 @@ describe('AdminPage', () => {
       expect(eventsApi.deleteEvent).toHaveBeenCalledWith(1);
     });
   });
+
+  it('switches cleanly between dedicated Admin tabs (Events & Inventory, Seat Capacity, Analytics & Schedule)', async () => {
+    const user = userEvent.setup();
+    vi.mocked(eventsApi.searchEvents).mockResolvedValue([
+      {
+        id: 1,
+        event_code: 'LOW-01',
+        name: 'Indie Vinyl Fair',
+        venue: 'Warehouse 9',
+        category: 'concert',
+        date_time: '2027-05-01T18:00:00Z',
+        ticket_price: '25.00',
+        seats_available: 0,
+        created_at: '2026-12-12T00:00:00Z',
+      },
+      {
+        id: 2,
+        event_code: 'CONF-02',
+        name: 'Systems Builders Con',
+        venue: 'Tech Hub',
+        category: 'conference',
+        date_time: '2027-06-01T10:00:00Z',
+        ticket_price: '120.00',
+        seats_available: 60,
+        created_at: '2026-12-12T00:00:00Z',
+      },
+    ]);
+    vi.mocked(eventsApi.addEventSeats).mockResolvedValue({
+      id: 1,
+      event_code: 'LOW-01',
+      name: 'Indie Vinyl Fair',
+      venue: 'Warehouse 9',
+      category: 'concert',
+      date_time: '2027-05-01T18:00:00Z',
+      ticket_price: '25.00',
+      seats_available: 25,
+      created_at: '2026-12-12T00:00:00Z',
+    });
+
+    render(
+      <MemoryRouter>
+        <AdminPage />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText('Indie Vinyl Fair')).toBeInTheDocument();
+
+    // Switch to Seat Capacity tab and perform 1-click +25 restock
+    await user.click(screen.getByRole('tab', { name: /seat capacity/i }));
+    expect(screen.getByText(/capacity control center/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /\+25 seats/i }));
+    await waitFor(() => {
+      expect(eventsApi.addEventSeats).toHaveBeenCalledWith(1, 25);
+    });
+
+    // Switch to Analytics & Schedule tab
+    await user.click(screen.getByRole('tab', { name: /analytics & schedule/i }));
+    expect(screen.getByText(/category distribution/i)).toBeInTheDocument();
+    expect(screen.getByText(/upcoming event schedule/i)).toBeInTheDocument();
+  });
 });

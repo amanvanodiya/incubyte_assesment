@@ -78,8 +78,31 @@ describe('Design System & Navigation', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByRole('link', { name: /admin studio/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /live events/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /events & inventory/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /seat capacity/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /analytics & schedule/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /live events/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /discover/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /my tickets/i })).not.toBeInTheDocument();
+  });
+
+  it('renders admin-only Footer links when signed in as admin', () => {
+    localStorage.setItem('eventhub_access_token', 'tok');
+    localStorage.setItem(
+      'eventhub_user',
+      JSON.stringify({ id: 1, name: 'Admin', email: 'a@e.com', role: 'admin', created_at: '' })
+    );
+
+    render(
+      <MemoryRouter>
+        <AuthProvider>
+          <Footer />
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('link', { name: /events & inventory/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /discover events/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /my tickets/i })).not.toBeInTheDocument();
   });
 

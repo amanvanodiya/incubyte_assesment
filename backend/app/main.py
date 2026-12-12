@@ -1,9 +1,12 @@
 """FastAPI application factory and healthcheck endpoint."""
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
+from app.api.routes.auth import router as auth_router
 from app.core.config import get_settings
+from app.core.exceptions import AppError
 
 
 def create_app() -> FastAPI:
@@ -22,6 +25,13 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @app.exception_handler(AppError)
+    def handle_app_error(_request: Request, exc: AppError) -> JSONResponse:
+        """Translate domain AppError exceptions into consistent JSON responses."""
+        return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+
+    app.include_router(auth_router)
 
     @app.get("/api/health", tags=["health"])
     def health_check() -> dict[str, str]:

@@ -7,7 +7,7 @@ from app.api.deps import get_current_user, require_admin
 from app.core.database import get_db
 from app.models.user import User
 from app.repositories.event_repository import EventRepository
-from app.schemas.event import EventCreateRequest, EventResponse
+from app.schemas.event import EventCreateRequest, EventResponse, EventUpdateRequest
 from app.services.event_service import EventService
 
 router = APIRouter(prefix="/api/events", tags=["events"])
@@ -36,4 +36,16 @@ def create_event(
 ) -> EventResponse:
     """Create a new event (Admin only)."""
     event = event_service.create_event(payload)
+    return EventResponse.model_validate(event)
+
+
+@router.put("/{event_id}", response_model=EventResponse)
+def update_event(
+    event_id: int,
+    payload: EventUpdateRequest,
+    _admin: User = Depends(require_admin),
+    event_service: EventService = Depends(get_event_service),
+) -> EventResponse:
+    """Update an existing event's details (Admin only)."""
+    event = event_service.update_event(event_id, payload)
     return EventResponse.model_validate(event)

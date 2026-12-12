@@ -38,3 +38,11 @@ class EventRepository:
         self._db.commit()
         self._db.refresh(event)
         return event
+
+    def update(self, event: Event, updates: dict[str, object]) -> Event:
+        """Apply field updates to an existing event and persist."""
+        for key, value in updates.items():
+            setattr(event, key, value)
+        self._db.commit()
+        self._db.refresh(event)
+        return event

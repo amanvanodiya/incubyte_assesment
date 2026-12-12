@@ -134,3 +134,48 @@ def test_login_rejects_unknown_email(client: TestClient) -> None:
     )
 
     assert response.status_code == 401
+
+
+def test_get_me_requires_valid_bearer_token(client: TestClient) -> None:
+    """GET /api/auth/me enforces JWT authentication and returns current user."""
+    missing = client.get("/api/auth/me")
+    assert missing.status_code == 401
+
+    invalid = client.get(
+        "/api/auth/me",
+        headers={"Authorization": "Bearer invalid.jwt.token"},
+    )
+    assert invalid.status_code == 401
+
+    client.post(
+        "/api/auth/register",
+        json={"name": "Alice", "email": "alice@example.com", "password": "Password123!"},
+    )
+    login_resp = client.post(
+        "/api/auth/login",
+        json={"email": "alice@example.com", "password": "Password123!"},
+    )
+    token = login_resp.json()["access_token"]
+
+    me_resp = client.get(
+        "/api/auth/me",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert me_resp.status_code == 200
+    assert me_resp.json()["email"] == "alice@example.com"
+
+
+def test_require_admin_guard_allows_only_admins() -> None:
+    """require_admin rejects regular users with ForbiddenError and allows admins."""
+    import pytest
+    from app.api.deps import require_admin
+    from app.core.exceptions import ForbiddenError
+    from app.models.user import User, UserRole
+
+    regular_user = User(id=1, name="User", email="u@example.com", password_hash="x", role=UserRole.USER.value)
+    admin_user = User(id=2, name="Admin", email="a@example.com", password_hash="x", role=UserRole.ADMIN.value)
+
+    with pytest.raises(ForbiddenError):
+        require_admin(regular_user)
+
+    assert require_admin(admin_user) is admin_user

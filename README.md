@@ -3,8 +3,8 @@
 > **Good Times Start With Great Plans.**  
 > *Discover experiences. Find your people. Make memories.*
 
-[![Backend Tests](https://img.shields.io/badge/Backend%20Tests-48%20Passed%20(97%25%20cov)-brightgreen)]()
-[![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-21%20Passed-brightgreen)]()
+[![Backend Tests](https://img.shields.io/badge/Backend%20Tests-49%20Passed%20(97%25%20cov)-brightgreen)]()
+[![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-22%20Passed-brightgreen)]()
 [![Stack](https://img.shields.io/badge/Stack-FastAPI%20%7C%20PostgreSQL%20%7C%20React%20%7C%20Tailwind-8155E8)]()
 [![Workflow](https://img.shields.io/badge/TDD-Red--Green--Refactor-blueviolet)]()
 
@@ -32,6 +32,7 @@ A full-stack **Event Discovery & Ticket Booking Platform** built using strict **
   - Public registration always assigns the standard `user` role and rejects duplicate emails case-insensitively (`409 Conflict`).
 - **Event Management & Multi-Criteria Search**:
   - Enforces globally unique `event_code` on both creation and updates (`409 Conflict` on collision).
+  - Prevents admins from creating new events in the past (`400 Bad Request` on `POST /api/events` and inline validation in Admin Studio).
   - Supports combinable filtering by `name`, `venue`, `category`, date range (`start_date`, `end_date`), and price range (`min_price`, `max_price`).
   - `GET /api/events` strictly returns upcoming events chronologically.
 - **Concurrency-Safe Ticket Booking & Cancellation**:
@@ -186,11 +187,11 @@ Open `http://localhost:5173` in your browser.
 ## Running Tests & Test Report
 
 ```bash
-# Backend (48 tests, 97% coverage against real PostgreSQL test DB)
+# Backend (49 tests, 97% coverage against real PostgreSQL test DB)
 cd backend
 .\.venv\Scripts\pytest.exe --cov=app --cov-report=term-missing
 
-# Frontend (21 tests across 8 files + TypeScript & Vite production build)
+# Frontend (22 tests across 8 files + TypeScript & Vite production build)
 cd frontend
 npm test
 npm run build

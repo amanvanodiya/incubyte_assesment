@@ -64,7 +64,7 @@ describe('Frontend Authentication Flows', () => {
     );
 
     expect(
-      screen.getByText(/your next great experience starts here/i)
+      screen.getByRole('heading', { name: /your next great experience starts here/i })
     ).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/email/i), 'alice@example.com');

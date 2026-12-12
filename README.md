@@ -101,20 +101,35 @@ incubyte/
 
 ## Application Screenshots
 
-### Split-Screen Login & Demo Access
-![Login Page](screenshots/login.png)
+### 1. Split-Screen Login & Demo Access
+![Login Page](screenshots/1.%20login%20page.png)
 
-### Homepage Hero, Search & Event Discovery
-![Events Dashboard](screenshots/dashboard.png)
+### 2. Homepage Hero & Discovery Dashboard
+![User Dashboard](screenshots/2.%20user%20dashbord.png)
 
-### Event Details & Sticky Booking Card
-![Event Details](screenshots/event-details.png)
+### 3. Upcoming Events & Filters
+![Events Grid](screenshots/3.%20events.png)
 
-### Personal Ticket Hub (`My Tickets`)
-![My Bookings](screenshots/my-bookings.png)
+### 4. Explore Categories
+![Categories](screenshots/4.%20categories.png)
 
-### Admin Studio & Capacity Management
-![Admin Panel](screenshots/admin-panel.png)
+### 5. Personal Ticket Hub (`My Tickets`)
+![My Tickets](screenshots/5.%20my%20tickets.png)
+
+### 6. Event Details & Sticky Booking Card
+![View Event](screenshots/6.%20view%20event.png)
+
+### 7. Ticket Booking & Digital Pass Confirmation
+![Book Event](screenshots/7.%20book%20event.png)
+
+### 8. Admin Studio — Events & Inventory
+![Admin Dashboard Events](screenshots/8.%20admin%20dashbord-1.png)
+
+### 9. Admin Studio — Seat Capacity Control Center
+![Admin Dashboard Capacity](screenshots/9.%20admin%20dashbord-2.png)
+
+### 10. Admin Studio — Analytics & Upcoming Schedule
+![Admin Dashboard Analytics](screenshots/10.%20admin%20dashbord-3.png)
 
 ---
 

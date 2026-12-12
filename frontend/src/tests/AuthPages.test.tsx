@@ -152,4 +152,39 @@ describe('Frontend Authentication Flows', () => {
       });
     });
   });
+
+  it('redirects admin users away from attendee booking routes directly to /admin', () => {
+    localStorage.setItem('eventhub_access_token', 'admin-jwt');
+    localStorage.setItem(
+      'eventhub_user',
+      JSON.stringify({
+        id: 99,
+        name: 'System Admin',
+        email: 'admin@eventhub.com',
+        role: 'admin',
+        created_at: '2026-12-12T00:00:00Z',
+      })
+    );
+
+    render(
+      <MemoryRouter initialEntries={['/my-bookings']}>
+        <AuthProvider>
+          <Routes>
+            <Route
+              path="/my-bookings"
+              element={
+                <ProtectedRoute requireUserOnly>
+                  <div>My Bookings Attendee Page</div>
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/admin" element={<div>Admin Studio Destination</div>} />
+          </Routes>
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Admin Studio Destination')).toBeInTheDocument();
+    expect(screen.queryByText('My Bookings Attendee Page')).not.toBeInTheDocument();
+  });
 });

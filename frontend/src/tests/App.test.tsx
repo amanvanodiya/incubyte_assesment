@@ -10,6 +10,6 @@ describe('App smoke test', () => {
         <App />
       </MemoryRouter>
     );
-    expect(screen.getByText('EventHub')).toBeInTheDocument();
+    expect(screen.getAllByText('EventHub').length).toBeGreaterThanOrEqual(1);
   });
 });

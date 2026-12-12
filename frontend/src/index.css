@@ -1,20 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --color-midnight: #08080D;
-  --color-surface: #11111A;
-  --color-surface-elevated: #181824;
-  --color-electric: #8B5CF6;
-  --color-acid: #C4FF4D;
+  --font-display: "Space Grotesk", "Manrope", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  --color-canvas: #FAF9FF;
+  --color-surface: #FFFFFF;
+  --color-purple-primary: #8155E8;
+  --color-lavender-soft: #EEE7FF;
+  --color-ink: #252238;
+  --color-ink-secondary: #777487;
+  --color-ink-muted: #A5A2B1;
+  --color-border-soft: #ECEAF2;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: #08080D;
-    color: #F5F5F7;
+    background-color: #FAF9FF;
+    color: #252238;
     overflow-x: hidden;
   }
 
@@ -32,23 +35,31 @@
   transform-style: preserve-3d;
 }
 
-.glass-panel {
-  background: rgba(17, 17, 26, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+.light-nav-blur {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
-@keyframes floatSlow {
+.card-shadow-soft {
+  box-shadow: 0 10px 30px -10px rgba(37, 34, 56, 0.08), 0 2px 8px -2px rgba(129, 85, 232, 0.06);
+}
+
+.card-shadow-hover {
+  box-shadow: 0 20px 40px -12px rgba(129, 85, 232, 0.18), 0 4px 12px -2px rgba(37, 34, 56, 0.06);
+}
+
+@keyframes floatGentle {
   0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translateY(0px);
   }
   50% {
-    transform: translateY(-10px) rotate(1deg);
+    transform: translateY(-8px);
   }
 }
 
 .animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
+  animation: floatGentle 5.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

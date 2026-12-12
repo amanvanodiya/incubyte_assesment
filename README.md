@@ -1,47 +1,129 @@
-# EventHub — Event Ticket Booking System (TDD Kata)
+# EventHub — Event Ticket Booking System (Incubyte TDD Kata)
 
-> **Discover experiences. Find your people. Make memories.**
+> **Good Times Start With Great Plans.**  
+> *Discover experiences. Find your people. Make memories.*
 
-A full-stack **Event Discovery & Ticket Booking Platform** built with **Strict Test-Driven Development (Red-Green-Refactor)**, **Python (FastAPI)**, **PostgreSQL**, **SQLAlchemy / Alembic**, and a **Gen-Z-focused React + TypeScript + Tailwind CSS + Framer Motion** frontend.
+[![Backend Tests](https://img.shields.io/badge/Backend%20Tests-48%20Passed%20(97%25%20cov)-brightgreen)]()
+[![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-17%20Passed-brightgreen)]()
+[![Stack](https://img.shields.io/badge/Stack-FastAPI%20%7C%20PostgreSQL%20%7C%20React%20%7C%20Tailwind-8155E8)]()
+[![Workflow](https://img.shields.io/badge/TDD-Red--Green--Refactor-blueviolet)]()
+
+A full-stack **Event Discovery & Ticket Booking Platform** built using strict **Test-Driven Development (Red-Green-Refactor)**, **Clean Architecture (SOLID)**, **Python (FastAPI)**, **PostgreSQL**, **SQLAlchemy / Alembic**, and **React + TypeScript + Tailwind CSS + Framer Motion**.
 
 ---
 
-## Key Features
+## Table of Contents
+- [Key Features & Business Rules](#key-features--business-rules)
+- [System Architecture](#system-architecture)
+- [REST API Endpoints](#rest-api-endpoints)
+- [Application Screenshots](#application-screenshots)
+- [TDD & Git Branching Workflow](#tdd--git-branching-workflow)
+- [Local Setup Instructions](#local-setup-instructions)
+- [Running Tests & Test Report](#running-tests--test-report)
+- [My AI Usage](#my-ai-usage)
+
+---
+
+## Key Features & Business Rules
 
 ### Backend RESTful API (FastAPI + PostgreSQL)
 - **JWT Authentication & Role-Based Access Control**:
-  - `POST /api/auth/register` — Public user registration with bcrypt password hashing and case-insensitive duplicate email protection.
-  - `POST /api/auth/login` — Credential verification and JWT Bearer token issuance.
-  - `GET /api/auth/me` — Fetch currently authenticated user profile.
-- **Events Management (Protected)**:
-  - `GET /api/events` — Lists all upcoming events chronologically.
-  - `GET /api/events/search` — Combinable filters for `name`, `venue`, `category`, date range (`start_date`, `end_date`), and price range (`min_price`, `max_price`).
-  - `POST /api/events` *(Admin only)* — Creates an event while enforcing globally unique `event_code`.
-  - `PUT /api/events/{id}` *(Admin only)* — Updates event details while preventing duplicate `event_code` conflicts.
-  - `DELETE /api/events/{id}` *(Admin only)* — Deletes an event.
-- **Bookings & Capacity Management (Protected)**:
-  - `POST /api/events/{id}/book` — Row-locked (`SELECT ... FOR UPDATE`) atomic ticket booking that validates whole integer quantities ($\ge 1$ and $\le$ available seats), blocks past events, snapshots `total_price` at booking time, and decrements `seats_available`.
-  - `POST /api/events/{id}/add-seats` *(Admin only)* — Atomically adds seat capacity.
-  - `GET /api/bookings/me` — Lists the logged-in user's bookings with event metadata, totals, and timestamps.
-  - `POST /api/bookings/{id}/cancel` — Owner-only cancellation before the event starts; rejects double cancellations and atomically returns tickets to `seats_available`.
+  - Bcrypt password hashing, signed Bearer JWT tokens, and `get_current_user` / `require_admin` dependencies.
+  - Public registration always assigns the standard `user` role and rejects duplicate emails case-insensitively (`409 Conflict`).
+- **Event Management & Multi-Criteria Search**:
+  - Enforces globally unique `event_code` on both creation and updates (`409 Conflict` on collision).
+  - Supports combinable filtering by `name`, `venue`, `category`, date range (`start_date`, `end_date`), and price range (`min_price`, `max_price`).
+  - `GET /api/events` strictly returns upcoming events chronologically.
+- **Concurrency-Safe Ticket Booking & Cancellation**:
+  - Row-level database locking (`SELECT ... FOR UPDATE`) prevents overselling under concurrent requests.
+  - Strictly rejects `0`, negative, boolean, fractional (`1.5`), or over-capacity ticket requests (`400`/`422`), leaving `seats_available` untouched.
+  - Blocks bookings for past events (`400 Bad Request`).
+  - Snapshots `total_price = ticket_price * tickets` at booking time so future price changes never alter historical bookings.
+  - Enforces owner-only cancellation before event start, blocks double cancellation (`409 Conflict`), and atomically returns tickets to `seats_available`.
 
-### Frontend SPA (React + TypeScript + Tailwind CSS + Framer Motion)
-- **Light-Themed Pastel & Purple Design System**: Soft off-white (`#FAF9FF`) & crisp white (`#FFFFFF`) surfaces paired with vibrant purple (`#8155E8`), pastel category accents (lavender, blue, mint, peach, pink), **Space Grotesk**, **Manrope**, and **Plus Jakarta Sans** typography, sticky translucent white navigation bar with profile dropdown, and `prefers-reduced-motion`-aware transitions.
-- **Immersive Homepage & Discovery**: Bright pastel Hero section (*"Good Times Start With Great Plans."*) with interactive 3D digital ticket pass, crisp white Search & Filter card with active filter chips, Grid/List view toggle, sorting controls, pastel Explore Categories cards, Featured Event editorial spotlight, and Why Choose Us highlights.
-- **Event Details Landing Page (`/events/:id`)**: Full-bleed cover imagery, venue & availability breakdown, wishlist heart bookmarking, share-link copy button, sticky white booking card, fixed mobile bottom CTA, and similar events.
-- **Digital Pass Booking Experience**: Clear purple step progress indicator (**1. Select & Review → 2. Digital Pass**) with quantity stepper, live pricing summary, and animated Digital Pass confirmation (`#EVT-<id>` reference & QR badge). Disabled states when sold out or started.
-- **Personal Ticket Hub (`/my-bookings`)**: Light tabbed experience (**All Bookings**, **Upcoming Tickets**, **Past & Cancelled**, **Saved Events**) with ticket-style cards and pre-event cancellation.
-- **Split-Screen Auth (`/login`, `/register`)**: Editorial photography paired with crisp white forms, validation, and quick demo login helpers.
-- **Admin Studio (`/admin`)**: Light SaaS KPI overview cards, category distribution breakdown, event CRUD modal, delete actions, and inline **+ Add** seat capacity controls.
+### Frontend SPA (React + TypeScript + Tailwind CSS)
+- **Light-Themed Editorial Design System**: Built on soft off-white (`#FAF9FF`) and white (`#FFFFFF`) surfaces with vibrant purple (`#8155E8`), pastel category accents, **Space Grotesk / Manrope / Plus Jakarta Sans** typography, and `prefers-reduced-motion`-aware animations.
+- **Homepage & Event Discovery**: Hero section with interactive 3D digital ticket pass, white search/filter card with active filter chips, Grid/List view toggle, sorting controls, pastel category cards, Featured Event spotlight, and Why Choose Us highlights.
+- **Event Details & Digital Pass Booking**: Dedicated `/events/:id` landing page with sticky desktop booking card, mobile bottom CTA, wishlist bookmarking, share-link copy, purple progress indicator (**1. Select & Review → 2. Digital Pass**), and `#EVT-<id>` confirmation pass.
+- **Personal Ticket Hub (`/my-bookings`)**: Filterable tabs (**All Bookings**, **Upcoming Tickets**, **Past & Cancelled**, **Saved Events**) with future-only **Cancel** controls.
+- **Admin Studio (`/admin`)**: Real-data KPI cards, category distribution mix, event CRUD modal, delete controls, and inline **+ Add** seat capacity controls.
 
 ---
 
-## Architecture & Development Workflow
+## System Architecture
 
-- **Layered Clean Architecture (SOLID)**:
-  - Backend: `routes/` (HTTP boundary) → `services/` (domain business rules) → `repositories/` (SQLAlchemy persistence & row locking) → `models/` & `schemas/`.
-- **Git Branching & TDD**:
-  - Every module was developed on dedicated `feature/*` branches off `development`, following explicit **Red (`test:`) → Green (`feat:`) → Refactor (`refactor:`)** commits and merged via `--no-ff` to preserve the TDD commit trail before final merge into `main`.
+```text
+incubyte/
+├── backend/
+│   ├── alembic/                  # PostgreSQL schema migrations
+│   ├── app/
+│   │   ├── api/routes/           # HTTP route handlers (auth, events, bookings)
+│   │   ├── services/             # Business rule enforcement & transactions
+│   │   ├── repositories/         # SQLAlchemy queries & FOR UPDATE locks
+│   │   ├── models/               # User, Event, Booking ORM models
+│   │   ├── schemas/              # Strict Pydantic v2 validation schemas
+│   │   └── core/                 # Settings, DB engine, JWT/bcrypt security
+│   └── tests/                    # Unit & PostgreSQL integration test suite
+├── frontend/
+│   └── src/
+│       ├── api/                  # Typed Axios client & domain API modules
+│       ├── context/              # AuthContext & WishlistContext
+│       ├── components/           # Navbar, Footer, EventCard, BookingModal, Ticket3DVisual
+│       ├── pages/                # Login, Register, EventsDashboard, EventDetails, MyBookings, Admin
+│       └── tests/                # Vitest + React Testing Library test suites
+├── prompts/                      # Unedited, raw AI conversation logs
+├── screenshots/                  # Live application screenshots
+├── TEST_REPORT.md                # Full backend & frontend test execution report
+└── docker-compose.yml            # Reproducible PostgreSQL container setup
+```
+
+---
+
+## REST API Endpoints
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | Public | Register a new user account |
+| `POST` | `/api/auth/login` | Public | Authenticate and receive JWT access token |
+| `GET` | `/api/auth/me` | Authenticated | Return logged-in user profile |
+| `GET` | `/api/events` | Authenticated | List all upcoming events chronologically |
+| `GET` | `/api/events/search` | Authenticated | Filter by `name`, `venue`, `category`, date range, or price range |
+| `POST` | `/api/events` | Admin only | Create a new event (enforces unique `event_code`) |
+| `PUT` | `/api/events/{id}` | Admin only | Update event details |
+| `DELETE` | `/api/events/{id}` | Admin only | Delete an event |
+| `POST` | `/api/events/{id}/book` | Authenticated | Book whole tickets (`{"tickets": 2}`) atomically |
+| `POST` | `/api/events/{id}/add-seats` | Admin only | Add seat capacity (`{"seats": 50}`) |
+| `GET` | `/api/bookings/me` | Authenticated | List logged-in user's bookings |
+| `POST` | `/api/bookings/{id}/cancel` | Owner only | Cancel confirmed booking before event start & restore seats |
+
+---
+
+## Application Screenshots
+
+### Split-Screen Login & Demo Access
+![Login Page](screenshots/login.png)
+
+### Homepage Hero, Search & Event Discovery
+![Events Dashboard](screenshots/dashboard.png)
+
+### Event Details & Sticky Booking Card
+![Event Details](screenshots/event-details.png)
+
+### Personal Ticket Hub (`My Tickets`)
+![My Bookings](screenshots/my-bookings.png)
+
+### Admin Studio & Capacity Management
+![Admin Panel](screenshots/admin-panel.png)
+
+---
+
+## TDD & Git Branching Workflow
+
+This repository follows a clean **`feature/*` → `development` → `main`** branching strategy with `--no-ff` merges to preserve the full **Red-Green-Refactor** commit history:
+- **`test:` (RED)** — Failing unit/integration tests written and verified failing before implementation.
+- **`feat:` (GREEN)** — Minimal, clean code written to pass all tests.
+- **`refactor:` (REFACTOR)** — Shared helpers extracted following SOLID principles with all tests remaining green.
+- Every AI-assisted commit includes the `Co-authored-by: Antigravity <AI@users.noreply.github.com>` trailer.
 
 ---
 
@@ -58,10 +140,9 @@ A full-stack **Event Discovery & Ticket Booking Platform** built with **Strict T
 ```bash
 docker compose up -d
 ```
-This starts PostgreSQL on port `5433` and automatically creates `event_booking` and `event_booking_test`.
+Starts PostgreSQL on port `5433` and creates `event_booking` and `event_booking_test`.
 
 **Option B — Using Local PostgreSQL:**
-Create two databases:
 ```sql
 CREATE DATABASE event_booking;
 CREATE DATABASE event_booking_test;
@@ -84,7 +165,7 @@ alembic upgrade head
 python -m app.seed
 uvicorn app.main:app --reload --port 8000
 ```
-API docs will be available at `http://localhost:8000/docs`.
+Interactive Swagger API docs: `http://localhost:8000/docs`.
 
 #### Seeded Demo Accounts (`python -m app.seed`)
 | Role | Email | Password |
@@ -100,44 +181,35 @@ npm run dev
 ```
 Open `http://localhost:5173` in your browser.
 
-### 4. Running Tests
+---
+
+## Running Tests & Test Report
+
 ```bash
-# Backend (48 tests, 97% coverage against PostgreSQL test DB)
+# Backend (48 tests, 97% coverage against real PostgreSQL test DB)
 cd backend
 .\.venv\Scripts\pytest.exe --cov=app --cov-report=term-missing
 
-# Frontend (17 tests across 8 files + TypeScript & Vite build)
+# Frontend (17 tests across 8 files + TypeScript & Vite production build)
 cd frontend
 npm test
 npm run build
 ```
-See [TEST_REPORT.md](TEST_REPORT.md) for the complete test execution output.
-
----
-
-## Screenshots
-
-*(Screenshots of the live application are stored in `screenshots/`)*
-
-- `screenshots/login.png` — Split-Screen Login & Demo Access
-- `screenshots/dashboard.png` — Homepage Hero, 3D Pass & Event Discovery
-- `screenshots/event-details.png` — Event Details & Digital Pass Confirmation
-- `screenshots/my-bookings.png` — Personal Ticket Hub & Cancellation
-- `screenshots/admin-panel.png` — Admin Studio Analytics & Seat Management
+Full verbatim test output and per-module coverage breakdown are documented in [TEST_REPORT.md](TEST_REPORT.md).
 
 ---
 
 ## My AI Usage
 
 ### AI Tools Used
-- **Antigravity (Gemini)**: Used as an AI pair programmer throughout the full software development lifecycle, with raw, unedited conversation logs stored in `prompts/`.
+- **Antigravity (Gemini)**: Used as an AI pair programmer throughout the full software development lifecycle. Unedited, complete raw session logs are preserved in [`prompts/`](prompts/).
 
 ### How I Used AI
 - **Architecture & Planning**: Collaborated with the AI to design the layered FastAPI architecture (`routes → services → repositories → models`), PostgreSQL schema, row-level locking strategy (`SELECT ... FOR UPDATE`), and the `feature/* → development → main` TDD branching plan.
-- **Test-Driven Development (Red-Green-Refactor)**: Used AI to write failing unit and integration tests first (e.g., JWT verification, unique `event_code` enforcement, fractional/negative ticket rejection, cancellation cutoffs, and React Testing Library component specs), verified each test failed before implementing minimal passing code, and refactored shared helpers while keeping tests green.
-- **UI/UX Transformation**: Used AI to evolve the frontend into a cohesive light-themed (`#FAF9FF` / `#FFFFFF` + `#8155E8`) design system with Framer Motion animations, CSS 3D ticket card interactions, Event Details landing pages, and Admin Studio analytics while strictly preserving all backend contracts and test coverage.
-- **Debugging & Environment Configuration**: Used AI to troubleshoot Windows PowerShell execution policies (`npm.cmd`), sandbox loopback restrictions, Vite `vite-env.d.ts` typing, `jsdom` motion/scroll mocks, and Alembic model metadata registration.
-- **Documentation & Verification**: Used AI to structure `README.md` and compile `TEST_REPORT.md` from actual test runs.
+- **Test-Driven Development (Red-Green-Refactor)**: Used AI to write failing unit and integration tests first (JWT security, unique `event_code` enforcement, fractional/negative ticket rejection, cancellation cutoffs, and React Testing Library specs), verified each RED state before writing minimal GREEN implementations, and refactored shared helpers while keeping tests green.
+- **UI/UX Transformation**: Iteratively refined the frontend from a dark prototype into a bright, light-themed (`#FAF9FF` / `#FFFFFF` + `#8155E8`) event discovery platform with Framer Motion transitions, CSS 3D digital ticket pass visuals, route scroll-to-top polish, and Admin Studio analytics while strictly preserving all backend contracts.
+- **Debugging & Environment Configuration**: Used AI to troubleshoot Windows PowerShell execution policies (`npm.cmd`), sandbox loopback behavior, Vite typing (`vite-env.d.ts`), `jsdom` mocks, and Alembic metadata registration.
+- **Documentation & Verification**: Used AI to compile [TEST_REPORT.md](TEST_REPORT.md) and structure this `README.md` from verified command outputs.
 
 ### Reflection on AI Impact
-Using AI inside a strict Red-Green-Refactor workflow accelerated boilerplate generation across Pydantic schemas, SQLAlchemy repositories, and animated React/Tailwind components while ensuring every requirement was verified by automated tests against a real PostgreSQL instance. Explicitly reviewing each test case before implementation kept business rules (such as price snapshots at booking time and concurrency-safe seat locking) accurate and maintainable.
+Combining AI assistance with strict Red-Green-Refactor discipline significantly accelerated boilerplate creation across Pydantic schemas, SQLAlchemy repositories, and responsive Tailwind components while ensuring every business rule was backed by real PostgreSQL integration tests and React component tests. Reviewing each test case before implementation prevented regressions and ensured transparent, high-confidence delivery.

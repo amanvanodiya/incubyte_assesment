@@ -1,7 +1,7 @@
 """Repository for Booking persistence and transactional row locking."""
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.models.booking import Booking
 from app.models.event import Event
@@ -17,6 +17,16 @@ class BookingRepository:
         """Fetch an event with a PostgreSQL FOR UPDATE row lock for safe seat updates."""
         stmt = select(Event).where(Event.id == event_id).with_for_update()
         return self._db.scalar(stmt)
+
+    def list_by_user(self, user_id: int) -> list[Booking]:
+        """Return all bookings made by a user, newest first, with event details."""
+        stmt = (
+            select(Booking)
+            .options(joinedload(Booking.event))
+            .where(Booking.user_id == user_id)
+            .order_by(Booking.booked_at.desc(), Booking.id.desc())
+        )
+        return list(self._db.scalars(stmt).all())
 
     def create_and_commit(self, booking: Booking) -> Booking:
         """Persist a booking and commit the enclosing transaction."""

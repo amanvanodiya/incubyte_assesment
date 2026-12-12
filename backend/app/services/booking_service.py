@@ -43,3 +43,7 @@ class BookingService:
             status=BookingStatus.CONFIRMED.value,
         )
         return self._booking_repo.create_and_commit(booking)
+
+    def get_user_bookings(self, user_id: int) -> list[Booking]:
+        """Return all bookings belonging to the specified user."""
+        return self._booking_repo.list_by_user(user_id)

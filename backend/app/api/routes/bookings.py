@@ -36,3 +36,13 @@ def book_event_tickets(
         payload=payload,
     )
     return BookingResponse.model_validate(booking)
+
+
+@router.get("/bookings/me", response_model=list[BookingResponse])
+def get_my_bookings(
+    current_user: User = Depends(get_current_user),
+    booking_service: BookingService = Depends(get_booking_service),
+) -> list[BookingResponse]:
+    """View all bookings belonging to the currently logged-in user."""
+    bookings = booking_service.get_user_bookings(current_user.id)
+    return [BookingResponse.model_validate(b) for b in bookings]

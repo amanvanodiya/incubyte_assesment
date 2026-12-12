@@ -79,7 +79,7 @@ describe('EventDetailsPage & Multi-Step Booking Confirmation', () => {
     );
 
     expect(await screen.findByRole('heading', { name: /neon horizon music fest/i })).toBeInTheDocument();
-    expect(screen.getByText(/skyline amphitheatre/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/skyline amphitheatre/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/afterhours synth live/i)).toBeInTheDocument();
 
     const bookButtons = screen.getAllByRole('button', { name: /book tickets/i });

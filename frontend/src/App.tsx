@@ -5,6 +5,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { WishlistProvider } from './context/WishlistContext';
 import AdminPage from './pages/AdminPage';
+import EventDetailsPage from './pages/EventDetailsPage';
 import EventsDashboardPage from './pages/EventsDashboardPage';
 import LoginPage from './pages/LoginPage';
 import MyBookingsPage from './pages/MyBookingsPage';
@@ -25,6 +26,14 @@ export default function App() {
                 element={
                   <ProtectedRoute>
                     <EventsDashboardPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/events/:id"
+                element={
+                  <ProtectedRoute>
+                    <EventDetailsPage />
                   </ProtectedRoute>
                 }
               />

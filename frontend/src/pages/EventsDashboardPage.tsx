@@ -114,7 +114,6 @@ export default function EventsDashboardPage() {
           : ev
       )
     );
-    setSelectedEvent(null);
     setBanner(`Booked ${ticketsBooked} ticket(s)! Your digital pass is ready in My Tickets.`);
   };
 

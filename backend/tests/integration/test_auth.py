@@ -81,3 +81,56 @@ def test_register_rejects_invalid_inputs(client: TestClient) -> None:
         json={"name": "   ", "email": "bob@example.com", "password": "Password123!"},
     )
     assert blank_name.status_code == 422
+
+
+def test_login_returns_jwt_and_user_for_valid_credentials(client: TestClient) -> None:
+    """POST /api/auth/login issues a bearer JWT for valid credentials."""
+    client.post(
+        "/api/auth/register",
+        json={
+            "name": "Alice",
+            "email": "alice@example.com",
+            "password": "Password123!",
+        },
+    )
+
+    response = client.post(
+        "/api/auth/login",
+        json={"email": "ALICE@example.com", "password": "Password123!"},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["token_type"] == "bearer"
+    assert isinstance(body["access_token"], str) and len(body["access_token"]) > 20
+    assert body["user"]["email"] == "alice@example.com"
+    assert body["user"]["role"] == "user"
+
+
+def test_login_rejects_wrong_password(client: TestClient) -> None:
+    """POST /api/auth/login returns 401 when the password is incorrect."""
+    client.post(
+        "/api/auth/register",
+        json={
+            "name": "Alice",
+            "email": "alice@example.com",
+            "password": "Password123!",
+        },
+    )
+
+    response = client.post(
+        "/api/auth/login",
+        json={"email": "alice@example.com", "password": "WrongPassword!"},
+    )
+
+    assert response.status_code == 401
+
+
+def test_login_rejects_unknown_email(client: TestClient) -> None:
+    """POST /api/auth/login returns 401 when email is not registered."""
+    response = client.post(
+        "/api/auth/login",
+        json={"email": "nobody@example.com", "password": "Password123!"},
+    )
+
+    assert response.status_code == 401

@@ -4,6 +4,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import EventsDashboardPage from './pages/EventsDashboardPage';
 import LoginPage from './pages/LoginPage';
+import MyBookingsPage from './pages/MyBookingsPage';
 import RegisterPage from './pages/RegisterPage';
 
 export default function App() {
@@ -27,9 +28,7 @@ export default function App() {
               path="/my-bookings"
               element={
                 <ProtectedRoute>
-                  <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-8 text-center">
-                    <h1 className="text-2xl font-bold text-white">My Bookings</h1>
-                  </div>
+                  <MyBookingsPage />
                 </ProtectedRoute>
               }
             />

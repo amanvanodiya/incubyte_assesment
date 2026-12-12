@@ -1,7 +1,11 @@
 """Integration tests for Booking endpoints and business rules."""
 
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from app.models.event import Event
 
 
 def _dt(days: int) -> str:
@@ -103,14 +107,25 @@ def test_book_tickets_rejects_invalid_counts_without_changing_seats(
 
 def test_book_tickets_rejects_past_event_and_missing_event(
     client: TestClient,
-    admin_headers: dict[str, str],
+    db_session: Session,
     user_headers: dict[str, str],
 ) -> None:
     """Past events cannot be booked and unknown event IDs return 404."""
-    past_event = _create_event(client, admin_headers, code="PAST-BK", days=-1, seats=10)
+    past_event = Event(
+        event_code="PAST-BK",
+        name="Past Event",
+        venue="Grand Hall",
+        category="concert",
+        date_time=datetime.now(timezone.utc) - timedelta(days=1),
+        ticket_price=Decimal("50.00"),
+        seats_available=10,
+    )
+    db_session.add(past_event)
+    db_session.commit()
+    db_session.refresh(past_event)
 
     past_resp = client.post(
-        f"/api/events/{past_event['id']}/book",
+        f"/api/events/{past_event.id}/book",
         json={"tickets": 1},
         headers=user_headers,
     )

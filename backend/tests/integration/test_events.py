@@ -1,7 +1,11 @@
 """Integration tests for protected Event CRUD endpoints."""
 
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from app.models.event import Event
 
 
 def _future_iso(days: int = 7) -> str:
@@ -120,6 +124,44 @@ def test_create_event_rejects_negative_price_or_seats(
     assert bad_seats.status_code == 422
 
 
+def test_create_event_rejects_past_date(
+    client: TestClient,
+    admin_headers: dict[str, str],
+) -> None:
+    """POST /api/events rejects events scheduled in the past (aware or naive ISO)."""
+    aware_past = client.post(
+        "/api/events",
+        json={
+            "event_code": "PAST-ERR-1",
+            "name": "Yesterday Concert",
+            "venue": "Hall A",
+            "category": "concert",
+            "date_time": _future_iso(-1),
+            "ticket_price": 25.00,
+            "seats_available": 20,
+        },
+        headers=admin_headers,
+    )
+    assert aware_past.status_code == 400
+    assert "past" in aware_past.json()["detail"].lower()
+
+    naive_past = client.post(
+        "/api/events",
+        json={
+            "event_code": "PAST-ERR-2",
+            "name": "Naive Past Show",
+            "venue": "Hall B",
+            "category": "theatre",
+            "date_time": "2020-05-01T18:00:00",
+            "ticket_price": 30.00,
+            "seats_available": 15,
+        },
+        headers=admin_headers,
+    )
+    assert naive_past.status_code == 400
+    assert "past" in naive_past.json()["detail"].lower()
+
+
 def test_list_upcoming_events_requires_authentication(client: TestClient) -> None:
     """GET /api/events is protected and requires a valid JWT token."""
     response = client.get("/api/events")
@@ -128,23 +170,22 @@ def test_list_upcoming_events_requires_authentication(client: TestClient) -> Non
 
 def test_list_upcoming_events_excludes_past_events_and_sorts_chronologically(
     client: TestClient,
+    db_session: Session,
     admin_headers: dict[str, str],
     user_headers: dict[str, str],
 ) -> None:
     """GET /api/events returns only future events ordered earliest-first."""
-    client.post(
-        "/api/events",
-        json={
-            "event_code": "PAST-01",
-            "name": "Past Concert",
-            "venue": "Old Hall",
-            "category": "concert",
-            "date_time": _future_iso(-2),
-            "ticket_price": 30.00,
-            "seats_available": 20,
-        },
-        headers=admin_headers,
+    past_event = Event(
+        event_code="PAST-01",
+        name="Past Concert",
+        venue="Old Hall",
+        category="concert",
+        date_time=datetime.now(timezone.utc) - timedelta(days=2),
+        ticket_price=Decimal("30.00"),
+        seats_available=20,
     )
+    db_session.add(past_event)
+    db_session.commit()
     client.post(
         "/api/events",
         json={

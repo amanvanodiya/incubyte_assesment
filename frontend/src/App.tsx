@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
+import EventsDashboardPage from './pages/EventsDashboardPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 
@@ -18,9 +19,7 @@ export default function App() {
               path="/"
               element={
                 <ProtectedRoute>
-                  <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-8 text-center">
-                    <h1 className="text-2xl font-bold text-white">Upcoming Events</h1>
-                  </div>
+                  <EventsDashboardPage />
                 </ProtectedRoute>
               }
             />

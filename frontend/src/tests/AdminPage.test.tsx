@@ -148,6 +148,7 @@ describe('AdminPage', () => {
         ticket_price: '25.00',
         seats_available: 0,
         created_at: '2026-12-12T00:00:00Z',
+        updated_at: '2026-12-12T00:00:00Z',
       },
       {
         id: 2,
@@ -159,6 +160,7 @@ describe('AdminPage', () => {
         ticket_price: '120.00',
         seats_available: 60,
         created_at: '2026-12-12T00:00:00Z',
+        updated_at: '2026-12-12T00:00:00Z',
       },
     ]);
     vi.mocked(eventsApi.addEventSeats).mockResolvedValue({
@@ -171,6 +173,7 @@ describe('AdminPage', () => {
       ticket_price: '25.00',
       seats_available: 25,
       created_at: '2026-12-12T00:00:00Z',
+      updated_at: '2026-12-12T00:00:00Z',
     });
 
     render(
@@ -184,7 +187,8 @@ describe('AdminPage', () => {
     // Switch to Seat Capacity tab and perform 1-click +25 restock
     await user.click(screen.getByRole('tab', { name: /seat capacity/i }));
     expect(screen.getByText(/capacity control center/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /\+25 seats/i }));
+    const capacityRow1 = screen.getByTestId('capacity-row-1');
+    await user.click(within(capacityRow1).getByRole('button', { name: /\+25 seats/i }));
     await waitFor(() => {
       expect(eventsApi.addEventSeats).toHaveBeenCalledWith(1, 25);
     });

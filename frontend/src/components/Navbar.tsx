@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  BarChart3,
   ChevronDown,
   Compass,
   LayoutGrid,
@@ -8,16 +9,38 @@ import {
   Search,
   ShieldCheck,
   Ticket,
+  Users,
   X,
 } from 'lucide-react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+
+  const activeAdminTab = (() => {
+    if (!location.pathname.startsWith('/admin')) return 'events';
+    const tab = new URLSearchParams(location.search).get('tab');
+    if (tab === 'capacity' || tab === 'analytics') return tab;
+    return 'events';
+  })();
+
+  const adminNavItems = [
+    { key: 'events', label: 'Events & Inventory', to: '/admin?tab=events', icon: LayoutGrid },
+    { key: 'capacity', label: 'Seat Capacity', to: '/admin?tab=capacity', icon: Users },
+    { key: 'analytics', label: 'Analytics & Schedule', to: '/admin?tab=analytics', icon: BarChart3 },
+  ] as const;
+
+  const adminTabClass = (key: string) =>
+    `inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all ${
+      activeAdminTab === key
+        ? 'bg-[#8155E8] text-white shadow-sm shadow-[#8155E8]/25'
+        : 'text-[#777487] hover:bg-[#EEE7FF]/70 hover:text-[#252238]'
+    }`;
 
   const scrollToTopSmooth = () => {
     setMobileOpen(false);
@@ -73,14 +96,12 @@ export default function Navbar() {
           <nav className="hidden items-center gap-1.5 md:flex">
             {isAdmin ? (
               <>
-                <NavLink to="/admin" onClick={scrollToTopSmooth} className={navLinkClass}>
-                  <ShieldCheck className="h-4 w-4" />
-                  <span>Admin Studio</span>
-                </NavLink>
-                <NavLink to="/" end onClick={scrollToTopSmooth} className={navLinkClass}>
-                  <Compass className="h-4 w-4" />
-                  <span>Live Events</span>
-                </NavLink>
+                {adminNavItems.map(({ key, label, to, icon: Icon }) => (
+                  <NavLink key={key} to={to} onClick={scrollToTopSmooth} className={adminTabClass(key)}>
+                    <Icon className="h-4 w-4" />
+                    <span>{label}</span>
+                  </NavLink>
+                ))}
               </>
             ) : (
               <>
@@ -202,23 +223,17 @@ export default function Navbar() {
         <div className="border-t border-[#ECEAF2] bg-white px-4 py-3 space-y-1.5 md:hidden">
           {isAdmin ? (
             <>
-              <NavLink
-                to="/admin"
-                onClick={scrollToTopSmooth}
-                className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
-              >
-                <ShieldCheck className="h-4 w-4 text-[#8155E8]" />
-                <span>Admin Studio</span>
-              </NavLink>
-              <NavLink
-                to="/"
-                end
-                onClick={scrollToTopSmooth}
-                className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
-              >
-                <Compass className="h-4 w-4 text-[#8155E8]" />
-                <span>Live Events</span>
-              </NavLink>
+              {adminNavItems.map(({ key, label, to, icon: Icon }) => (
+                <NavLink
+                  key={key}
+                  to={to}
+                  onClick={scrollToTopSmooth}
+                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
+                >
+                  <Icon className="h-4 w-4 text-[#8155E8]" />
+                  <span>{label}</span>
+                </NavLink>
+              ))}
             </>
           ) : (
             <>

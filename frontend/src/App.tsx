@@ -26,7 +26,7 @@ export default function App() {
               <Route
                 path="/"
                 element={
-                  <ProtectedRoute>
+                  <ProtectedRoute requireUserOnly>
                     <EventsDashboardPage />
                   </ProtectedRoute>
                 }
@@ -34,7 +34,7 @@ export default function App() {
               <Route
                 path="/events/:id"
                 element={
-                  <ProtectedRoute>
+                  <ProtectedRoute requireUserOnly>
                     <EventDetailsPage />
                   </ProtectedRoute>
                 }
@@ -42,7 +42,7 @@ export default function App() {
               <Route
                 path="/my-bookings"
                 element={
-                  <ProtectedRoute>
+                  <ProtectedRoute requireUserOnly>
                     <MyBookingsPage />
                   </ProtectedRoute>
                 }

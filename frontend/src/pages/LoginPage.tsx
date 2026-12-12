@@ -35,7 +35,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="mx-auto grid min-h-[calc(100vh-10rem)] max-w-6xl grid-cols-1 overflow-hidden rounded-[2rem] border border-white/10 bg-[#11111A] shadow-2xl lg:grid-cols-12">
+    <div className="mx-auto grid min-h-[calc(100vh-10rem)] max-w-6xl grid-cols-1 overflow-hidden rounded-[2rem] border border-[#ECEAF2] bg-white card-shadow-soft lg:grid-cols-12">
       {/* LEFT VISUAL PANEL */}
       <div className="relative hidden flex-col justify-between overflow-hidden p-10 lg:col-span-6 lg:flex">
         <img
@@ -43,42 +43,42 @@ export default function LoginPage() {
           alt="Live concert crowd"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#08080D] via-[#08080D]/60 to-purple-900/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#252238]/85 via-[#252238]/35 to-[#8155E8]/40" />
 
-        <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-black/40 px-3.5 py-1.5 text-xs font-semibold text-[#C4FF4D] backdrop-blur">
+        <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[#8155E8] shadow-sm backdrop-blur">
           <Sparkles className="h-3.5 w-3.5" />
           <span>EventHub Live Pass</span>
         </div>
 
-        <div className="relative z-10 space-y-4">
+        <div className="relative z-10 space-y-3">
           <h2 className="font-display text-4xl font-bold leading-tight text-white">
             Your Next Great Experience Starts Here.
           </h2>
-          <p className="max-w-md text-sm leading-relaxed text-zinc-200">
+          <p className="max-w-md text-sm leading-relaxed text-white/90">
             Discover experiences. Find your people. Make memories. Instant digital tickets with
             live seat locks.
           </p>
         </div>
       </div>
 
-      {/* RIGHT FORM PANEL */}
-      <div className="flex flex-col justify-center p-7 sm:p-12 lg:col-span-6">
+      {/* RIGHT LIGHT FORM PANEL */}
+      <div className="flex flex-col justify-center bg-white p-7 sm:p-12 lg:col-span-6">
         <div className="mx-auto w-full max-w-md space-y-6">
           <div className="space-y-2">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#8B5CF6]/20 text-[#C4FF4D] border border-[#8B5CF6]/30">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EEE7FF] text-[#8155E8]">
               <Ticket className="h-5 w-5" />
             </div>
-            <h1 className="font-display text-3xl font-bold text-white">Welcome back</h1>
-            <p className="text-sm text-zinc-400">
+            <h1 className="font-display text-3xl font-bold text-[#252238]">Welcome back</h1>
+            <p className="text-sm text-[#777487]">
               Sign in to explore upcoming events and access your tickets.
             </p>
-            <p className="text-xs font-medium text-purple-300 lg:hidden">
+            <p className="text-xs font-semibold text-[#8155E8] lg:hidden">
               Your Next Great Experience Starts Here.
             </p>
           </div>
 
           {registeredMessage && (
-            <div className="rounded-2xl border border-[#C4FF4D]/40 bg-[#C4FF4D]/10 px-4 py-3 text-sm text-[#C4FF4D]">
+            <div className="rounded-2xl border border-[#C3EBD4] bg-[#E4F7EC] px-4 py-3 text-sm font-medium text-[#177245]">
               {registeredMessage}
             </div>
           )}
@@ -86,7 +86,7 @@ export default function LoginPage() {
           {error && (
             <div
               role="alert"
-              className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+              className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"
             >
               {error}
             </div>
@@ -94,11 +94,11 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="email" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+              <label htmlFor="email" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#777487]">
                 Email address
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-zinc-500" />
+                <Mail className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#A5A2B1]" />
                 <input
                   id="email"
                   type="email"
@@ -106,17 +106,17 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-2xl border border-white/10 bg-[#08080D] py-3 pl-10 pr-4 text-sm text-white placeholder-zinc-500 focus:border-[#C4FF4D] focus:outline-none"
+                  className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] py-3 pl-10 pr-4 text-sm text-[#252238] placeholder-[#A5A2B1] focus:border-[#8155E8] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="password" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+              <label htmlFor="password" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#777487]">
                 Password
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-zinc-500" />
+                <Lock className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#A5A2B1]" />
                 <input
                   id="password"
                   type="password"
@@ -124,7 +124,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-2xl border border-white/10 bg-[#08080D] py-3 pl-10 pr-4 text-sm text-white placeholder-zinc-500 focus:border-[#C4FF4D] focus:outline-none"
+                  className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] py-3 pl-10 pr-4 text-sm text-[#252238] placeholder-[#A5A2B1] focus:border-[#8155E8] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -132,36 +132,36 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C4FF4D] py-3 text-sm font-bold text-[#08080D] shadow-lg shadow-[#C4FF4D]/15 transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#8155E8] py-3 text-sm font-bold text-white shadow-md shadow-[#8155E8]/25 transition hover:bg-[#7143DF] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <span>{submitting ? 'Signing in...' : 'Sign In'}</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
 
-          <div className="rounded-2xl border border-white/10 bg-[#08080D] p-4 text-xs text-zinc-400 space-y-2.5">
-            <p className="font-semibold text-zinc-300">Quick Demo Access (Seeded Accounts)</p>
+          <div className="rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] p-4 text-xs text-[#777487] space-y-2.5">
+            <p className="font-bold text-[#252238]">Quick Demo Access (Seeded Accounts)</p>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => fillDemo('user@eventhub.com', 'User@123')}
-                className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-zinc-200 transition hover:border-[#C4FF4D] hover:text-white"
+                className="rounded-full border border-[#DDD2FE] bg-[#EEE7FF] px-3.5 py-1.5 font-semibold text-[#6338D6] transition hover:bg-[#E4D9FF]"
               >
                 Fill Demo User
               </button>
               <button
                 type="button"
                 onClick={() => fillDemo('admin@eventhub.com', 'Admin@123')}
-                className="rounded-full border border-purple-500/30 bg-purple-500/15 px-3 py-1.5 text-purple-200 transition hover:border-purple-400 hover:text-white"
+                className="rounded-full border border-[#C9E0FE] bg-[#E4F0FF] px-3.5 py-1.5 font-semibold text-[#2357B8] transition hover:bg-[#D4E6FE]"
               >
                 Fill Admin
               </button>
             </div>
           </div>
 
-          <p className="text-center text-sm text-zinc-400">
+          <p className="text-center text-sm text-[#777487]">
             New to EventHub?{' '}
-            <Link to="/register" className="font-semibold text-[#C4FF4D] hover:underline">
+            <Link to="/register" className="font-bold text-[#8155E8] hover:underline">
               Create an account
             </Link>
           </p>

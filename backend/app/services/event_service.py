@@ -48,3 +48,10 @@ class EventService:
             updates["category"] = str(updates["category"]).lower()
 
         return self._event_repo.update(event, updates)
+
+    def delete_event(self, event_id: int) -> None:
+        """Delete an existing event by ID or raise NotFoundError."""
+        event = self._event_repo.get_by_id(event_id)
+        if event is None:
+            raise NotFoundError(f"Event {event_id} not found")
+        self._event_repo.delete(event)

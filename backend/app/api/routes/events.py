@@ -1,6 +1,6 @@
 """Protected Event API routes."""
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Response, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, require_admin
@@ -49,3 +49,14 @@ def update_event(
     """Update an existing event's details (Admin only)."""
     event = event_service.update_event(event_id, payload)
     return EventResponse.model_validate(event)
+
+
+@router.delete("/{event_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_event(
+    event_id: int,
+    _admin: User = Depends(require_admin),
+    event_service: EventService = Depends(get_event_service),
+) -> Response:
+    """Delete an event (Admin only)."""
+    event_service.delete_event(event_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

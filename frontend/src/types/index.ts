@@ -45,6 +45,7 @@ export interface EventSearchParams {
   end_date?: string;
   min_price?: string;
   max_price?: string;
+  include_past?: boolean;
 }
 
 export type BookingStatus = 'confirmed' | 'cancelled';

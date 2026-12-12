@@ -2,10 +2,10 @@
 
 from datetime import datetime, timezone
 
-from app.core.exceptions import ConflictError, NotFoundError
+from app.core.exceptions import ConflictError, NotFoundError, ValidationError
 from app.models.event import Event
 from app.repositories.event_repository import EventRepository
-from app.schemas.event import EventCreateRequest, EventUpdateRequest
+from app.schemas.event import EventCreateRequest, EventSearchQuery, EventUpdateRequest
 
 
 class EventService:
@@ -17,6 +17,34 @@ class EventService:
     def list_upcoming_events(self) -> list[Event]:
         """Return all upcoming events relative to current UTC time."""
         return self._event_repo.list_upcoming(datetime.now(timezone.utc))
+
+    def search_events(self, query: EventSearchQuery) -> list[Event]:
+        """Validate range filters and search events matching the provided criteria."""
+        if (
+            query.min_price is not None
+            and query.max_price is not None
+            and query.min_price > query.max_price
+        ):
+            raise ValidationError("min_price cannot exceed max_price")
+
+        if (
+            query.start_date is not None
+            and query.end_date is not None
+            and query.start_date > query.end_date
+        ):
+            raise ValidationError("start_date cannot be after end_date")
+
+        return self._event_repo.search(
+            reference_time=datetime.now(timezone.utc),
+            name=query.name,
+            venue=query.venue,
+            category=query.category,
+            start_date=query.start_date,
+            end_date=query.end_date,
+            min_price=query.min_price,
+            max_price=query.max_price,
+            include_past=query.include_past,
+        )
 
     def create_event(self, payload: EventCreateRequest) -> Event:
         """Create a new event while enforcing unique event_code."""

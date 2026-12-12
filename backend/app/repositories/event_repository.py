@@ -1,6 +1,7 @@
 """Repository for Event persistence operations."""
 
 from datetime import datetime
+from decimal import Decimal
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -29,6 +30,42 @@ class EventRepository:
             .where(Event.date_time > reference_time)
             .order_by(Event.date_time.asc())
         )
+        return list(self._db.scalars(stmt).all())
+
+    def search(
+        self,
+        *,
+        reference_time: datetime,
+        name: str | None = None,
+        venue: str | None = None,
+        category: str | None = None,
+        start_date: datetime | None = None,
+        end_date: datetime | None = None,
+        min_price: Decimal | None = None,
+        max_price: Decimal | None = None,
+        include_past: bool = False,
+    ) -> list[Event]:
+        """Search events using optional combinable filter criteria."""
+        stmt = select(Event)
+
+        if not include_past:
+            stmt = stmt.where(Event.date_time > reference_time)
+        if name:
+            stmt = stmt.where(Event.name.ilike(f"%{name.strip()}%"))
+        if venue:
+            stmt = stmt.where(Event.venue.ilike(f"%{venue.strip()}%"))
+        if category:
+            stmt = stmt.where(func.lower(Event.category) == category.strip().lower())
+        if start_date is not None:
+            stmt = stmt.where(Event.date_time >= start_date)
+        if end_date is not None:
+            stmt = stmt.where(Event.date_time <= end_date)
+        if min_price is not None:
+            stmt = stmt.where(Event.ticket_price >= min_price)
+        if max_price is not None:
+            stmt = stmt.where(Event.ticket_price <= max_price)
+
+        stmt = stmt.order_by(Event.date_time.asc())
         return list(self._db.scalars(stmt).all())
 
     def create(self, **fields: object) -> Event:

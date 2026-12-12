@@ -64,3 +64,16 @@ class EventResponse(BaseModel):
     seats_available: int
     created_at: datetime
     updated_at: datetime
+
+
+class EventSearchQuery(BaseModel):
+    """Query criteria for searching events."""
+
+    name: str | None = None
+    venue: str | None = None
+    category: str | None = None
+    start_date: datetime | None = None
+    end_date: datetime | None = None
+    min_price: Decimal | None = Field(default=None, ge=0)
+    max_price: Decimal | None = Field(default=None, ge=0)
+    include_past: bool = False

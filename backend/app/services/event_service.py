@@ -20,8 +20,7 @@ class EventService:
 
     def create_event(self, payload: EventCreateRequest) -> Event:
         """Create a new event while enforcing unique event_code."""
-        if self._event_repo.get_by_code(payload.event_code) is not None:
-            raise ConflictError(f"Event code '{payload.event_code}' already exists")
+        self._ensure_unique_event_code(payload.event_code)
 
         return self._event_repo.create(
             event_code=payload.event_code,
@@ -35,15 +34,11 @@ class EventService:
 
     def update_event(self, event_id: int, payload: EventUpdateRequest) -> Event:
         """Update an event's details while preserving unique event_code."""
-        event = self._event_repo.get_by_id(event_id)
-        if event is None:
-            raise NotFoundError(f"Event {event_id} not found")
-
+        event = self._get_event_or_404(event_id)
         updates = payload.model_dump(exclude_unset=True)
+
         if "event_code" in updates:
-            existing = self._event_repo.get_by_code(str(updates["event_code"]))
-            if existing is not None and existing.id != event.id:
-                raise ConflictError(f"Event code '{updates['event_code']}' already exists")
+            self._ensure_unique_event_code(str(updates["event_code"]), exclude_event_id=event.id)
         if "category" in updates and updates["category"] is not None:
             updates["category"] = str(updates["category"]).lower()
 
@@ -51,7 +46,23 @@ class EventService:
 
     def delete_event(self, event_id: int) -> None:
         """Delete an existing event by ID or raise NotFoundError."""
+        event = self._get_event_or_404(event_id)
+        self._event_repo.delete(event)
+
+    def _get_event_or_404(self, event_id: int) -> Event:
+        """Fetch an event by ID or raise NotFoundError."""
         event = self._event_repo.get_by_id(event_id)
         if event is None:
             raise NotFoundError(f"Event {event_id} not found")
-        self._event_repo.delete(event)
+        return event
+
+    def _ensure_unique_event_code(
+        self,
+        event_code: str,
+        *,
+        exclude_event_id: int | None = None,
+    ) -> None:
+        """Raise ConflictError if another event already uses event_code."""
+        existing = self._event_repo.get_by_code(event_code)
+        if existing is not None and existing.id != exclude_event_id:
+            raise ConflictError(f"Event code '{event_code}' already exists")

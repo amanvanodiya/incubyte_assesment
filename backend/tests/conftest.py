@@ -15,7 +15,7 @@ test_engine = create_engine(settings.test_database_url, pool_pre_ping=True)
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
 
 
-@pytest.fixture(scope="session", autouse=True)
+@pytest.fixture(scope="session")
 def setup_test_database() -> Generator[None, None, None]:
     """Create all tables on the PostgreSQL test database once per test session."""
     Base.metadata.drop_all(bind=test_engine)
@@ -25,7 +25,7 @@ def setup_test_database() -> Generator[None, None, None]:
 
 
 @pytest.fixture()
-def db_session() -> Generator[Session, None, None]:
+def db_session(setup_test_database: None) -> Generator[Session, None, None]:
     """Provide a clean PostgreSQL session and truncate all tables after each test."""
     session = TestingSessionLocal()
     try:

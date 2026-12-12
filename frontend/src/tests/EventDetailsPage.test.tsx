@@ -85,6 +85,8 @@ describe('EventDetailsPage & Multi-Step Booking Confirmation', () => {
     const bookButtons = screen.getAllByRole('button', { name: /book tickets/i });
     await user.click(bookButtons[0]);
 
+    expect(screen.getByTestId('booking-step-indicator')).toBeInTheDocument();
+
     const qtyInput = screen.getByLabelText(/number of tickets/i);
     await user.clear(qtyInput);
     await user.type(qtyInput, '2');

@@ -116,11 +116,11 @@ export default function AdminPage() {
     <div className="space-y-8 pb-10">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#C4FF4D]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#8155E8]">
             <ShieldCheck className="h-4 w-4" />
             Admin Studio
           </span>
-          <h1 className="mt-1 font-display text-3xl font-bold text-white">
+          <h1 className="mt-1 font-display text-3xl font-bold text-[#252238]">
             Manage Events &amp; Capacity
           </h1>
         </div>
@@ -128,7 +128,7 @@ export default function AdminPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 self-start rounded-full bg-[#C4FF4D] px-5 py-2.5 text-sm font-bold text-[#08080D] shadow-lg shadow-[#C4FF4D]/15 transition hover:brightness-95"
+          className="inline-flex items-center gap-2 self-start rounded-full bg-[#8155E8] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#8155E8]/25 transition hover:bg-[#7143DF]"
         >
           <Plus className="h-4 w-4" />
           <span>Add Event</span>
@@ -137,42 +137,50 @@ export default function AdminPage() {
 
       {/* REAL-DATA OVERVIEW ANALYTICS */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-3xl border border-white/10 bg-[#11111A] p-5">
-          <div className="flex items-center justify-between text-zinc-400">
-            <span className="text-xs font-semibold uppercase tracking-wider">Total Events</span>
-            <BarChart3 className="h-4 w-4 text-purple-400" />
+        <div className="rounded-3xl border border-[#ECEAF2] bg-white p-5 card-shadow-soft">
+          <div className="flex items-center justify-between text-[#777487]">
+            <span className="text-xs font-bold uppercase tracking-wider">Total Events</span>
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EEE7FF] text-[#8155E8]">
+              <BarChart3 className="h-4 w-4" />
+            </div>
           </div>
-          <p data-testid="admin-kpi-total-events" className="mt-2 font-display text-3xl font-bold text-white">
+          <p data-testid="admin-kpi-total-events" className="mt-2 font-display text-3xl font-bold text-[#252238]">
             {metrics.totalEvents}
           </p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-[#11111A] p-5">
-          <div className="flex items-center justify-between text-zinc-400">
-            <span className="text-xs font-semibold uppercase tracking-wider">Upcoming</span>
-            <Calendar className="h-4 w-4 text-[#C4FF4D]" />
+        <div className="rounded-3xl border border-[#ECEAF2] bg-white p-5 card-shadow-soft">
+          <div className="flex items-center justify-between text-[#777487]">
+            <span className="text-xs font-bold uppercase tracking-wider">Upcoming</span>
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E4F0FF] text-[#2357B8]">
+              <Calendar className="h-4 w-4" />
+            </div>
           </div>
-          <p className="mt-2 font-display text-3xl font-bold text-[#C4FF4D]">
+          <p className="mt-2 font-display text-3xl font-bold text-[#8155E8]">
             {metrics.upcomingCount}
           </p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-[#11111A] p-5">
-          <div className="flex items-center justify-between text-zinc-400">
-            <span className="text-xs font-semibold uppercase tracking-wider">Available Seats</span>
-            <Users className="h-4 w-4 text-emerald-400" />
+        <div className="rounded-3xl border border-[#ECEAF2] bg-white p-5 card-shadow-soft">
+          <div className="flex items-center justify-between text-[#777487]">
+            <span className="text-xs font-bold uppercase tracking-wider">Available Seats</span>
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E4F7EC] text-[#177245]">
+              <Users className="h-4 w-4" />
+            </div>
           </div>
-          <p className="mt-2 font-display text-3xl font-bold text-emerald-300">
+          <p className="mt-2 font-display text-3xl font-bold text-[#177245]">
             {metrics.totalSeats}
           </p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-[#11111A] p-5">
-          <div className="flex items-center justify-between text-zinc-400">
-            <span className="text-xs font-semibold uppercase tracking-wider">Sold Out</span>
-            <ShieldCheck className="h-4 w-4 text-rose-400" />
+        <div className="rounded-3xl border border-[#ECEAF2] bg-white p-5 card-shadow-soft">
+          <div className="flex items-center justify-between text-[#777487]">
+            <span className="text-xs font-bold uppercase tracking-wider">Sold Out</span>
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFE5F0] text-[#B8326A]">
+              <ShieldCheck className="h-4 w-4" />
+            </div>
           </div>
-          <p className="mt-2 font-display text-3xl font-bold text-rose-300">
+          <p className="mt-2 font-display text-3xl font-bold text-[#B8326A]">
             {metrics.soldOutCount}
           </p>
         </div>
@@ -180,22 +188,22 @@ export default function AdminPage() {
 
       {/* CATEGORY MIX BAR */}
       {Object.keys(metrics.byCategory).length > 0 && (
-        <div className="rounded-3xl border border-white/10 bg-[#11111A] p-5 space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+        <div className="rounded-3xl border border-[#ECEAF2] bg-white p-5 card-shadow-soft space-y-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#777487]">
             Category Distribution
           </p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {Object.entries(metrics.byCategory).map(([cat, count]) => {
               const pct = Math.round((count / Math.max(1, metrics.totalEvents)) * 100);
               return (
-                <div key={cat} className="space-y-1.5 rounded-2xl bg-[#08080D] p-3">
+                <div key={cat} className="space-y-1.5 rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] p-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="capitalize font-semibold text-white">{cat}</span>
-                    <span className="text-zinc-400">{count} ({pct}%)</span>
+                    <span className="capitalize font-bold text-[#252238]">{cat}</span>
+                    <span className="text-[#777487]">{count} ({pct}%)</span>
                   </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-[#ECEAF2]">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#C4FF4D]"
+                      className="h-full rounded-full bg-[#8155E8]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -207,30 +215,30 @@ export default function AdminPage() {
       )}
 
       {notice && (
-        <div className="rounded-2xl border border-[#C4FF4D]/40 bg-[#C4FF4D]/10 px-4 py-3 text-sm text-[#C4FF4D]">
+        <div className="rounded-2xl border border-[#C3EBD4] bg-[#E4F7EC] px-4 py-3 text-sm font-medium text-[#177245]">
           {notice}
         </div>
       )}
 
       {error && (
-        <div role="alert" className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+        <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="h-48 animate-pulse rounded-3xl border border-white/10 bg-[#11111A]" />
+        <div className="h-48 animate-pulse rounded-3xl border border-[#ECEAF2] bg-white" />
       ) : events.length === 0 ? (
-        <div className="rounded-3xl border border-white/10 bg-[#11111A] p-12 text-center">
-          <p className="font-display text-lg font-bold text-white">No events created yet</p>
-          <p className="mt-1 text-sm text-zinc-400">
+        <div className="rounded-3xl border border-[#ECEAF2] bg-white p-12 text-center card-shadow-soft">
+          <p className="font-display text-lg font-bold text-[#252238]">No events created yet</p>
+          <p className="mt-1 text-sm text-[#777487]">
             Click &quot;Add Event&quot; to publish your first event.
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#11111A]">
-          <table className="min-w-full divide-y divide-white/10 text-left text-sm">
-            <thead className="bg-[#08080D]/80 text-xs uppercase tracking-wider text-zinc-400">
+        <div className="overflow-x-auto rounded-3xl border border-[#ECEAF2] bg-white card-shadow-soft">
+          <table className="min-w-full divide-y divide-[#ECEAF2] text-left text-sm">
+            <thead className="bg-[#FAF9FF] text-xs font-bold uppercase tracking-wider text-[#777487]">
               <tr>
                 <th className="px-4 py-3.5">Code</th>
                 <th className="px-4 py-3.5">Event</th>
@@ -242,28 +250,30 @@ export default function AdminPage() {
                 <th className="px-4 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10">
+            <tbody className="divide-y divide-[#ECEAF2]">
               {events.map((event) => (
                 <tr
                   key={event.id}
                   data-testid={`admin-event-row-${event.id}`}
-                  className="transition hover:bg-white/[0.03]"
+                  className="transition hover:bg-[#FAF9FF]"
                 >
-                  <td className="px-4 py-3.5 font-mono text-xs text-zinc-300">
+                  <td className="px-4 py-3.5 font-mono text-xs font-semibold text-[#777487]">
                     {event.event_code}
                   </td>
                   <td className="px-4 py-3.5">
-                    <p className="font-semibold text-white">{event.name}</p>
-                    <p className="text-xs text-zinc-400">{event.venue}</p>
+                    <p className="font-bold text-[#252238]">{event.name}</p>
+                    <p className="text-xs text-[#777487]">{event.venue}</p>
                   </td>
-                  <td className="px-4 py-3.5 capitalize text-zinc-300">{event.category}</td>
-                  <td className="px-4 py-3.5 text-xs text-zinc-300">
+                  <td className="px-4 py-3.5 capitalize font-medium text-[#252238]">
+                    {event.category}
+                  </td>
+                  <td className="px-4 py-3.5 text-xs text-[#777487]">
                     {new Date(event.date_time).toLocaleString()}
                   </td>
-                  <td className="px-4 py-3.5 font-semibold text-white">
+                  <td className="px-4 py-3.5 font-bold text-[#252238]">
                     ${Number(event.ticket_price).toFixed(2)}
                   </td>
-                  <td className="px-4 py-3.5 font-bold text-[#C4FF4D]">
+                  <td className="px-4 py-3.5 font-bold text-[#177245]">
                     {event.seats_available}
                   </td>
                   <td className="px-4 py-3.5">
@@ -278,12 +288,12 @@ export default function AdminPage() {
                         onChange={(e) =>
                           setSeatInputs((prev) => ({ ...prev, [event.id]: e.target.value }))
                         }
-                        className="w-20 rounded-xl border border-white/10 bg-[#08080D] px-2.5 py-1 text-xs text-white focus:border-[#C4FF4D] focus:outline-none"
+                        className="w-20 rounded-xl border border-[#ECEAF2] bg-[#FAF9FF] px-2.5 py-1 text-xs text-[#252238] focus:border-[#8155E8] focus:bg-white focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => handleAddSeats(event.id)}
-                        className="rounded-full border border-[#C4FF4D]/40 bg-[#C4FF4D]/15 px-3 py-1 text-xs font-bold text-[#C4FF4D] hover:bg-[#C4FF4D]/25"
+                        className="rounded-full border border-[#C3EBD4] bg-[#E4F7EC] px-3 py-1 text-xs font-bold text-[#177245] hover:bg-[#D2F2DF]"
                       >
                         + Add
                       </button>
@@ -295,7 +305,7 @@ export default function AdminPage() {
                         type="button"
                         aria-label={`Edit ${event.name}`}
                         onClick={() => openEditModal(event)}
-                        className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-white/10"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#ECEAF2] bg-[#FAF9FF] px-3 py-1.5 text-xs font-semibold text-[#252238] hover:border-[#8155E8] hover:text-[#8155E8]"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                         <span>Edit</span>
@@ -304,7 +314,7 @@ export default function AdminPage() {
                         type="button"
                         aria-label={`Delete ${event.name}`}
                         onClick={() => handleDelete(event)}
-                        className="inline-flex items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20"
+                        className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span>Delete</span>

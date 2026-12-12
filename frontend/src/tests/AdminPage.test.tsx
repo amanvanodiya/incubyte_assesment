@@ -56,6 +56,7 @@ describe('AdminPage', () => {
     );
 
     expect(await screen.findByText('Admin Managed Gala')).toBeInTheDocument();
+    expect(screen.getByTestId('admin-kpi-total-events')).toHaveTextContent('1');
 
     // Create event
     await user.click(screen.getByRole('button', { name: /add event/i }));

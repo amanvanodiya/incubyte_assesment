@@ -74,16 +74,16 @@ describe('AdminPage', () => {
     // Filter events in Admin table by search query
     const adminSearch = screen.getByPlaceholderText(/filter by name, code, or venue/i);
     await user.type(adminSearch, 'Gala');
-    expect(screen.queryByText('Sold Out Tech Forum')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('admin-event-row-3')).not.toBeInTheDocument();
     await user.clear(adminSearch);
-    expect(screen.getByText('Sold Out Tech Forum')).toBeInTheDocument();
+    expect(screen.getByTestId('admin-event-row-3')).toBeInTheDocument();
 
     // Create event
     await user.click(screen.getByRole('button', { name: /add event/i }));
     await user.type(screen.getByLabelText(/event code/i), 'NEW-99');
     await user.type(screen.getByLabelText(/event name/i), 'New Tech Expo');
     await user.type(screen.getByLabelText(/venue/i), 'Expo Hall');
-    await user.selectOptions(screen.getByLabelText(/category/i), 'conference');
+    await user.selectOptions(screen.getByLabelText(/^category$/i), 'conference');
     await user.type(screen.getByLabelText(/date & time/i), '2027-06-15T19:00');
     await user.clear(screen.getByLabelText(/ticket price/i));
     await user.type(screen.getByLabelText(/ticket price/i), '75');

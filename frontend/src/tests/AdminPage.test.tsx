@@ -1,0 +1,113 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as eventsApi from '../api/eventsApi';
+import AdminPage from '../pages/AdminPage';
+import type { EventItem } from '../types';
+
+vi.mock('../api/eventsApi');
+
+const futureIso = (days: number) =>
+  new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
+
+const baseEvent: EventItem = {
+  id: 1,
+  event_code: 'ADM-01',
+  name: 'Admin Managed Gala',
+  venue: 'Grand Ballroom',
+  category: 'concert',
+  date_time: futureIso(10),
+  ticket_price: '100.00',
+  seats_available: 40,
+  created_at: futureIso(-1),
+  updated_at: futureIso(-1),
+};
+
+describe('AdminPage', () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+  });
+
+  it('allows admin to create, update, add seats, and delete an event', async () => {
+    const user = userEvent.setup();
+    vi.mocked(eventsApi.searchEvents).mockResolvedValue([baseEvent]);
+    vi.mocked(eventsApi.createEvent).mockResolvedValue({
+      ...baseEvent,
+      id: 2,
+      event_code: 'NEW-99',
+      name: 'New Tech Expo',
+    });
+    vi.mocked(eventsApi.updateEvent).mockResolvedValue({
+      ...baseEvent,
+      name: 'Renamed Gala',
+    });
+    vi.mocked(eventsApi.addEventSeats).mockResolvedValue({
+      ...baseEvent,
+      name: 'Renamed Gala',
+      seats_available: 90,
+    });
+    vi.mocked(eventsApi.deleteEvent).mockResolvedValue();
+
+    render(
+      <MemoryRouter>
+        <AdminPage />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText('Admin Managed Gala')).toBeInTheDocument();
+
+    // Create event
+    await user.click(screen.getByRole('button', { name: /add event/i }));
+    await user.type(screen.getByLabelText(/event code/i), 'NEW-99');
+    await user.type(screen.getByLabelText(/event name/i), 'New Tech Expo');
+    await user.type(screen.getByLabelText(/venue/i), 'Expo Hall');
+    await user.selectOptions(screen.getByLabelText(/category/i), 'conference');
+    await user.type(screen.getByLabelText(/date & time/i), '2027-06-15T19:00');
+    await user.clear(screen.getByLabelText(/ticket price/i));
+    await user.type(screen.getByLabelText(/ticket price/i), '75');
+    await user.clear(screen.getByLabelText(/seats available/i));
+    await user.type(screen.getByLabelText(/seats available/i), '120');
+    await user.click(screen.getByRole('button', { name: /create event/i }));
+
+    await waitFor(() => {
+      expect(eventsApi.createEvent).toHaveBeenCalledWith(
+        expect.objectContaining({ event_code: 'NEW-99', name: 'New Tech Expo' })
+      );
+    });
+    expect(await screen.findByText('New Tech Expo')).toBeInTheDocument();
+
+    // Update event
+    const row1 = screen.getByTestId('admin-event-row-1');
+    await user.click(within(row1).getByRole('button', { name: /edit/i }));
+    const nameInput = screen.getByLabelText(/event name/i);
+    await user.clear(nameInput);
+    await user.type(nameInput, 'Renamed Gala');
+    await user.click(screen.getByRole('button', { name: /save changes/i }));
+
+    await waitFor(() => {
+      expect(eventsApi.updateEvent).toHaveBeenCalledWith(
+        1,
+        expect.objectContaining({ name: 'Renamed Gala' })
+      );
+    });
+
+    // Add seats
+    const updatedRow1 = screen.getByTestId('admin-event-row-1');
+    const seatsInput = within(updatedRow1).getByLabelText(/add seats/i);
+    await user.clear(seatsInput);
+    await user.type(seatsInput, '50');
+    await user.click(within(updatedRow1).getByRole('button', { name: /\+ add/i }));
+
+    await waitFor(() => {
+      expect(eventsApi.addEventSeats).toHaveBeenCalledWith(1, 50);
+    });
+    expect(within(updatedRow1).getByText('90')).toBeInTheDocument();
+
+    // Delete event
+    await user.click(within(updatedRow1).getByRole('button', { name: /delete/i }));
+    await waitFor(() => {
+      expect(eventsApi.deleteEvent).toHaveBeenCalledWith(1);
+    });
+  });
+});

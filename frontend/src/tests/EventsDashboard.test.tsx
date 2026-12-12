@@ -83,7 +83,7 @@ describe('EventsDashboardPage', () => {
     renderDashboard();
 
     expect(
-      screen.getByRole('heading', { name: /find your next unforgettable experience/i })
+      screen.getByRole('heading', { name: /good times start with great plans/i })
     ).toBeInTheDocument();
     expect(await screen.findByText('Sold Out Symphony')).toBeInTheDocument();
     expect(screen.getByText('Already Started Meetup')).toBeInTheDocument();
@@ -152,6 +152,7 @@ describe('EventsDashboardPage', () => {
         expect.objectContaining({ name: 'Rock', category: 'concert' })
       );
     });
+    expect(screen.getByTestId('active-filter-chip-name')).toHaveTextContent('Rock');
 
     await user.click(screen.getByRole('button', { name: /list view/i }));
     expect(screen.getByTestId('events-collection')).toHaveAttribute('data-view', 'list');

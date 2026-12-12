@@ -1,10 +1,15 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import App from '../App';
 
 describe('App smoke test', () => {
-  it('renders EventHub heading', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /eventhub/i })).toBeInTheDocument();
+  it('renders EventHub brand in navigation', () => {
+    render(
+      <MemoryRouter>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByText('EventHub')).toBeInTheDocument();
   });
 });

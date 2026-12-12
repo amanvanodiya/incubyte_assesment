@@ -10,7 +10,7 @@
 | Suite | Framework | Database / Environment | Result | Coverage / Build |
 |---|---|---|---|---|
 | **Backend API** | `pytest` 8.3.4 + `httpx` | Real PostgreSQL (`event_booking_test`) | **48 passed, 0 failed** | **97% statement coverage** (601 stmts, 17 missed) |
-| **Frontend SPA** | `Vitest` 2.1.9 + React Testing Library | `jsdom` | **5 test files passed, 9 passed, 0 failed** | `tsc -b && vite build` passed (0 errors) |
+| **Frontend SPA** | `Vitest` 2.1.9 + React Testing Library | `jsdom` | **7 test files passed, 14 passed, 0 failed** | `tsc -b && vite build` passed (0 errors) |
 
 ---
 
@@ -102,7 +102,7 @@ app\services\event_service.py               39      1    97%   71
 ----------------------------------------------------------------------
 TOTAL                                      601     17    97%
 
-======================= 48 passed, 1 warning in 34.92s ========================
+======================= 48 passed, 1 warning in 36.42s ========================
 ```
 
 ---
@@ -112,24 +112,28 @@ TOTAL                                      601     17    97%
 ```text
 > vitest run
 
- ✓ src/tests/App.test.tsx (1 test) 183ms
- ✓ src/tests/MyBookingsPage.test.tsx (1 test) 667ms
-   ✓ MyBookingsPage > shows Cancel button only for confirmed future bookings and cancels on click 663ms
- ✓ src/tests/EventsDashboard.test.tsx (3 tests) 1570ms
-   ✓ EventsDashboardPage > displays events and disables Book button for sold out or started events 589ms
-   ✓ EventsDashboardPage > allows booking tickets through modal and updates remaining seats 505ms
-   ✓ EventsDashboardPage > searches events by name, category, and price filters 468ms
- ✓ src/tests/AuthPages.test.tsx (3 tests) 1995ms
-   ✓ Frontend Authentication Flows > submits login form, stores token, and navigates to dashboard 965ms
-   ✓ Frontend Authentication Flows > validates password length on registration and submits valid form 924ms
- ✓ src/tests/AdminPage.test.tsx (1 test) 2992ms
-   ✓ AdminPage > allows admin to create, update, add seats, and delete an event 2989ms
+ ✓ src/tests/DesignSystem.test.tsx (4 tests) 679ms
+   ✓ Design System & Navigation > toggles saved events in WishlistContext and persists to localStorage 358ms
+ ✓ src/tests/MyBookingsPage.test.tsx (1 test) 755ms
+   ✓ MyBookingsPage > shows Cancel button only for confirmed future bookings, renders tabs, and cancels on click 751ms
+ ✓ src/tests/AuthPages.test.tsx (3 tests) 2283ms
+   ✓ Frontend Authentication Flows > submits login form, stores token, and navigates to dashboard 1120ms
+   ✓ Frontend Authentication Flows > validates password length on registration and submits valid form 1058ms
+ ✓ src/tests/App.test.tsx (1 test) 169ms
+ ✓ src/tests/AdminPage.test.tsx (1 test) 3045ms
+   ✓ AdminPage > allows admin to create, update, add seats, and delete an event 3042ms
+ ✓ src/tests/EventDetailsPage.test.tsx (1 test) 893ms
+   ✓ EventDetailsPage & Multi-Step Booking Confirmation > renders event details, similar events, and displays digital pass after booking 889ms
+ ✓ src/tests/EventsDashboard.test.tsx (3 tests) 2367ms
+   ✓ EventsDashboardPage > renders hero headline, events, and disables Book button for sold out or started events 644ms
+   ✓ EventsDashboardPage > allows saving an event to wishlist and booking tickets through modal 705ms
+   ✓ EventsDashboardPage > searches events via filters and Explore Categories cards, and switches grid/list view 1016ms
 
- Test Files  5 passed (5)
-      Tests  9 passed (9)
-   Duration  12.21s
+ Test Files  7 passed (7)
+      Tests  14 passed (14)
+   Duration  15.20s
 
 > tsc -b && vite build
-✓ 1665 modules transformed.
-✓ built in 9.99s
+✓ 2113 modules transformed.
+✓ built in 10.98s
 ```

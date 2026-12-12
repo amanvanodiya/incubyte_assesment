@@ -1,6 +1,8 @@
 # EventHub — Event Ticket Booking System (TDD Kata)
 
-A full-stack **Event Ticket Booking System** built with **Strict Test-Driven Development (Red-Green-Refactor)**, **Python (FastAPI)**, **PostgreSQL**, **SQLAlchemy / Alembic**, and **React + TypeScript + Tailwind CSS**.
+> **Discover experiences. Find your people. Make memories.**
+
+A full-stack **Event Discovery & Ticket Booking Platform** built with **Strict Test-Driven Development (Red-Green-Refactor)**, **Python (FastAPI)**, **PostgreSQL**, **SQLAlchemy / Alembic**, and a **Gen-Z-focused React + TypeScript + Tailwind CSS + Framer Motion** frontend.
 
 ---
 
@@ -23,19 +25,21 @@ A full-stack **Event Ticket Booking System** built with **Strict Test-Driven Dev
   - `GET /api/bookings/me` — Lists the logged-in user's bookings with event metadata, totals, and timestamps.
   - `POST /api/bookings/{id}/cancel` — Owner-only cancellation before the event starts; rejects double cancellations and atomically returns tickets to `seats_available`.
 
-### Frontend SPA (React + TypeScript + Tailwind CSS)
-- **Authentication**: Responsive Login & Registration pages with client-side validation, error alerts, and quick demo credential buttons.
-- **Upcoming Events & Search Dashboard**: Responsive card grid displaying category badges, seat availability, and multi-criteria search/filter bar.
-- **Smart Booking Flow**: Interactive ticket quantity modal with live total price calculation; **Book** button automatically disabled when an event is sold out or has already started.
-- **My Bookings**: Displays confirmed and cancelled reservations with a **Cancel** button shown only for cancellable future bookings.
-- **Admin Control Panel**: Create, edit, and delete events, plus inline **+ Add** seat capacity controls.
+### Frontend SPA (React + TypeScript + Tailwind CSS + Framer Motion)
+- **Midnight + Electric Purple + Acid Lime Design System**: Typography paired with **Space Grotesk** & **Plus Jakarta Sans**, floating glass navigation bar, and smooth `prefers-reduced-motion`-aware transitions.
+- **Immersive Homepage & Discovery**: Full-width Hero with interactive 3D digital ticket pass, glassmorphic multi-criteria Search & Filter bar, Grid/List view toggle, sorting controls, Explore Categories cards, Featured Event editorial spotlight, and Why Choose Us highlights.
+- **Event Details Landing Page (`/events/:id`)**: Full-bleed cover imagery, venue & availability breakdown, wishlist heart bookmarking, share-link copy button, sticky desktop booking panel, fixed mobile bottom CTA, and similar events.
+- **Digital Pass Booking Experience**: Interactive quantity stepper with live pricing summary transitioning into an animated Digital Pass confirmation (`#EVT-<id>` reference & QR badge). Disabled states when sold out or started.
+- **Personal Ticket Hub (`/my-bookings`)**: Tabbed experience (**All Bookings**, **Upcoming Tickets**, **Past & Cancelled**, **Saved Events**) with ticket-style cards and pre-event cancellation.
+- **Split-Screen Auth (`/login`, `/register`)**: Editorial photography paired with clean validation and quick demo login helpers.
+- **Admin Studio (`/admin`)**: Real-data KPI overview cards, category distribution breakdown, event CRUD modal, delete actions, and inline **+ Add** seat capacity controls.
 
 ---
 
 ## Architecture & Development Workflow
 
 - **Layered Clean Architecture (SOLID)**:
-  - `routes/` (HTTP boundary) → `services/` (domain business rules) → `repositories/` (SQLAlchemy persistence & row locking) → `models/` & `schemas/`.
+  - Backend: `routes/` (HTTP boundary) → `services/` (domain business rules) → `repositories/` (SQLAlchemy persistence & row locking) → `models/` & `schemas/`.
 - **Git Branching & TDD**:
   - Every module was developed on dedicated `feature/*` branches off `development`, following explicit **Red (`test:`) → Green (`feat:`) → Refactor (`refactor:`)** commits and merged via `--no-ff` to preserve the TDD commit trail before final merge into `main`.
 
@@ -102,7 +106,7 @@ Open `http://localhost:5173` in your browser.
 cd backend
 .\.venv\Scripts\pytest.exe --cov=app --cov-report=term-missing
 
-# Frontend (9 tests + TypeScript & Vite build)
+# Frontend (14 tests across 7 files + TypeScript & Vite build)
 cd frontend
 npm test
 npm run build
@@ -115,10 +119,11 @@ See [TEST_REPORT.md](TEST_REPORT.md) for the complete test execution output.
 
 *(Screenshots of the live application are stored in `screenshots/`)*
 
-- `screenshots/login.png` — Login & Demo Access
-- `screenshots/dashboard.png` — Upcoming Events Dashboard & Search Filters
-- `screenshots/my-bookings.png` — My Bookings & Cancellation View
-- `screenshots/admin-panel.png` — Admin Event & Seat Management
+- `screenshots/login.png` — Split-Screen Login & Demo Access
+- `screenshots/dashboard.png` — Homepage Hero, 3D Pass & Event Discovery
+- `screenshots/event-details.png` — Event Details & Digital Pass Confirmation
+- `screenshots/my-bookings.png` — Personal Ticket Hub & Cancellation
+- `screenshots/admin-panel.png` — Admin Studio Analytics & Seat Management
 
 ---
 
@@ -130,8 +135,9 @@ See [TEST_REPORT.md](TEST_REPORT.md) for the complete test execution output.
 ### How I Used AI
 - **Architecture & Planning**: Collaborated with the AI to design the layered FastAPI architecture (`routes → services → repositories → models`), PostgreSQL schema, row-level locking strategy (`SELECT ... FOR UPDATE`), and the `feature/* → development → main` TDD branching plan.
 - **Test-Driven Development (Red-Green-Refactor)**: Used AI to write failing unit and integration tests first (e.g., JWT verification, unique `event_code` enforcement, fractional/negative ticket rejection, cancellation cutoffs, and React Testing Library component specs), verified each test failed before implementing minimal passing code, and refactored shared helpers while keeping tests green.
-- **Debugging & Environment Configuration**: Used AI to troubleshoot Windows PowerShell script execution policies (`npm.cmd`), sandbox loopback restrictions, Vite `vite-env.d.ts` typing, and Alembic model metadata registration.
+- **UI/UX Transformation**: Used AI to build a cohesive midnight/electric-purple/acid-lime design system with Framer Motion animations, CSS 3D ticket card interactions, Event Details landing pages, and Admin Studio analytics while strictly preserving all backend contracts and test coverage.
+- **Debugging & Environment Configuration**: Used AI to troubleshoot Windows PowerShell execution policies (`npm.cmd`), sandbox loopback restrictions, Vite `vite-env.d.ts` typing, `jsdom` motion/scroll mocks, and Alembic model metadata registration.
 - **Documentation & Verification**: Used AI to structure `README.md` and compile `TEST_REPORT.md` from actual test runs.
 
 ### Reflection on AI Impact
-Using AI inside a strict Red-Green-Refactor workflow accelerated boilerplate generation across Pydantic schemas, SQLAlchemy repositories, and Tailwind UI components while ensuring every requirement was verified by automated tests against a real PostgreSQL instance. Explicitly reviewing each test case before implementation kept business rules (such as price snapshots at booking time and concurrency-safe seat locking) accurate and maintainable.
+Using AI inside a strict Red-Green-Refactor workflow accelerated boilerplate generation across Pydantic schemas, SQLAlchemy repositories, and animated React/Tailwind components while ensuring every requirement was verified by automated tests against a real PostgreSQL instance. Explicitly reviewing each test case before implementation kept business rules (such as price snapshots at booking time and concurrency-safe seat locking) accurate and maintainable.

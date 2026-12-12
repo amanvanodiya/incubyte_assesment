@@ -106,7 +106,7 @@ Open `http://localhost:5173` in your browser.
 cd backend
 .\.venv\Scripts\pytest.exe --cov=app --cov-report=term-missing
 
-# Frontend (14 tests across 7 files + TypeScript & Vite build)
+# Frontend (17 tests across 8 files + TypeScript & Vite build)
 cd frontend
 npm test
 npm run build

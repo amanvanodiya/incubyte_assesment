@@ -31,3 +31,18 @@ class UserResponse(BaseModel):
     email: EmailStr
     role: str
     created_at: datetime
+
+
+class LoginRequest(BaseModel):
+    """Payload to authenticate an existing user."""
+
+    email: EmailStr
+    password: str = Field(..., min_length=1, max_length=128)
+
+
+class TokenResponse(BaseModel):
+    """JWT access token response paired with the authenticated user."""
+
+    access_token: str
+    token_type: str = "bearer"
+    user: UserResponse

@@ -3,10 +3,14 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as bookingsApi from '../api/bookingsApi';
+import * as eventsApi from '../api/eventsApi';
+import { AuthProvider } from '../context/AuthContext';
+import { WishlistProvider } from '../context/WishlistContext';
 import MyBookingsPage from '../pages/MyBookingsPage';
 import type { BookingItem } from '../types';
 
 vi.mock('../api/bookingsApi');
+vi.mock('../api/eventsApi');
 
 const futureIso = (days: number) =>
   new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
@@ -79,10 +83,17 @@ const sampleBookings: BookingItem[] = [
 
 describe('MyBookingsPage', () => {
   beforeEach(() => {
+    localStorage.clear();
     vi.resetAllMocks();
+    localStorage.setItem('eventhub_access_token', 'tok');
+    localStorage.setItem(
+      'eventhub_user',
+      JSON.stringify({ id: 1, name: 'Alice', email: 'a@e.com', role: 'user', created_at: '' })
+    );
+    vi.mocked(eventsApi.fetchUpcomingEvents).mockResolvedValue([]);
   });
 
-  it('shows Cancel button only for confirmed future bookings and cancels on click', async () => {
+  it('shows Cancel button only for confirmed future bookings, renders tabs, and cancels on click', async () => {
     const user = userEvent.setup();
     vi.mocked(bookingsApi.fetchMyBookings).mockResolvedValue(sampleBookings);
     vi.mocked(bookingsApi.cancelBooking).mockResolvedValue({
@@ -92,13 +103,19 @@ describe('MyBookingsPage', () => {
 
     render(
       <MemoryRouter>
-        <MyBookingsPage />
+        <AuthProvider>
+          <WishlistProvider>
+            <MyBookingsPage />
+          </WishlistProvider>
+        </AuthProvider>
       </MemoryRouter>
     );
 
     expect(await screen.findByText('Future Concert')).toBeInTheDocument();
     expect(screen.getByText('Cancelled Show')).toBeInTheDocument();
     expect(screen.getByText('Started Conference')).toBeInTheDocument();
+
+    expect(screen.getByRole('button', { name: /saved events/i })).toBeInTheDocument();
 
     const futureRow = screen.getByTestId('booking-card-10');
     const cancelledRow = screen.getByTestId('booking-card-11');

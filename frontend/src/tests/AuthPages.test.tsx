@@ -63,6 +63,10 @@ describe('Frontend Authentication Flows', () => {
       </MemoryRouter>
     );
 
+    expect(
+      screen.getByRole('heading', { name: /your next great experience starts here/i })
+    ).toBeInTheDocument();
+
     await user.type(screen.getByLabelText(/email/i), 'alice@example.com');
     await user.type(screen.getByLabelText(/password/i), 'Password123!');
     await user.click(screen.getByRole('button', { name: /sign in/i }));

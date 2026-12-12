@@ -47,7 +47,15 @@ class EventService:
         )
 
     def create_event(self, payload: EventCreateRequest) -> Event:
-        """Create a new event while enforcing unique event_code."""
+        """Create a new event while enforcing future schedule and unique event_code."""
+        event_dt = (
+            payload.date_time
+            if payload.date_time.tzinfo is not None
+            else payload.date_time.replace(tzinfo=timezone.utc)
+        )
+        if event_dt <= datetime.now(timezone.utc):
+            raise ValidationError("Event date_time cannot be in the past")
+
         self._ensure_unique_event_code(payload.event_code)
 
         return self._event_repo.create(
@@ -55,7 +63,7 @@ class EventService:
             name=payload.name,
             venue=payload.venue,
             category=payload.category.lower(),
-            date_time=payload.date_time,
+            date_time=event_dt,
             ticket_price=payload.ticket_price,
             seats_available=payload.seats_available,
         )

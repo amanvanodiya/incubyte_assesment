@@ -177,3 +177,104 @@ def test_list_upcoming_events_excludes_past_events_and_sorts_chronologically(
     assert response.status_code == 200
     events = response.json()
     assert [e["event_code"] for e in events] == ["FUT-SOON", "FUT-LATE"]
+
+
+def test_update_event_succeeds_for_admin_and_allows_same_code(
+    client: TestClient,
+    admin_headers: dict[str, str],
+) -> None:
+    """PUT /api/events/{id} updates event details and permits unchanged event_code."""
+    created = client.post(
+        "/api/events",
+        json={
+            "event_code": "UPD-01",
+            "name": "Original Name",
+            "venue": "Old Venue",
+            "category": "concert",
+            "date_time": _future_iso(10),
+            "ticket_price": 50.00,
+            "seats_available": 100,
+        },
+        headers=admin_headers,
+    ).json()
+
+    updated = client.put(
+        f"/api/events/{created['id']}",
+        json={
+            "event_code": "UPD-01",
+            "name": "Updated Concert",
+            "venue": "New Arena",
+            "ticket_price": 65.00,
+        },
+        headers=admin_headers,
+    )
+
+    assert updated.status_code == 200
+    body = updated.json()
+    assert body["name"] == "Updated Concert"
+    assert body["venue"] == "New Arena"
+    assert float(body["ticket_price"]) == 65.00
+    assert body["event_code"] == "UPD-01"
+
+
+def test_update_event_rejects_duplicate_code_of_another_event(
+    client: TestClient,
+    admin_headers: dict[str, str],
+) -> None:
+    """Updating an event to use another event's event_code returns 409 Conflict."""
+    first = client.post(
+        "/api/events",
+        json={
+            "event_code": "CODE-A",
+            "name": "Event A",
+            "venue": "Venue A",
+            "category": "sports",
+            "date_time": _future_iso(6),
+            "ticket_price": 20.00,
+            "seats_available": 40,
+        },
+        headers=admin_headers,
+    ).json()
+    second = client.post(
+        "/api/events",
+        json={
+            "event_code": "CODE-B",
+            "name": "Event B",
+            "venue": "Venue B",
+            "category": "sports",
+            "date_time": _future_iso(7),
+            "ticket_price": 25.00,
+            "seats_available": 40,
+        },
+        headers=admin_headers,
+    ).json()
+
+    conflict = client.put(
+        f"/api/events/{second['id']}",
+        json={"event_code": first["event_code"].lower()},
+        headers=admin_headers,
+    )
+
+    assert conflict.status_code == 409
+    assert "event code" in conflict.json()["detail"].lower()
+
+
+def test_update_event_requires_admin_and_returns_404_when_missing(
+    client: TestClient,
+    admin_headers: dict[str, str],
+    user_headers: dict[str, str],
+) -> None:
+    """Non-admin users receive 403 and missing event IDs return 404."""
+    forbidden = client.put(
+        "/api/events/99999",
+        json={"name": "Nope"},
+        headers=user_headers,
+    )
+    assert forbidden.status_code == 403
+
+    missing = client.put(
+        "/api/events/99999",
+        json={"name": "Missing Event"},
+        headers=admin_headers,
+    )
+    assert missing.status_code == 404

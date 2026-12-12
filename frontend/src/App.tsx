@@ -15,7 +15,7 @@ export default function App() {
   return (
     <AuthProvider>
       <WishlistProvider>
-        <div className="relative flex min-h-screen flex-col bg-[#08080D] text-[#F5F5F7]">
+        <div className="relative flex min-h-screen flex-col bg-[#FAF9FF] text-[#252238]">
           <Navbar />
           <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
             <Routes>

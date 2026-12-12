@@ -118,3 +118,62 @@ def test_create_event_rejects_negative_price_or_seats(
         headers=admin_headers,
     )
     assert bad_seats.status_code == 422
+
+
+def test_list_upcoming_events_requires_authentication(client: TestClient) -> None:
+    """GET /api/events is protected and requires a valid JWT token."""
+    response = client.get("/api/events")
+    assert response.status_code == 401
+
+
+def test_list_upcoming_events_excludes_past_events_and_sorts_chronologically(
+    client: TestClient,
+    admin_headers: dict[str, str],
+    user_headers: dict[str, str],
+) -> None:
+    """GET /api/events returns only future events ordered earliest-first."""
+    client.post(
+        "/api/events",
+        json={
+            "event_code": "PAST-01",
+            "name": "Past Concert",
+            "venue": "Old Hall",
+            "category": "concert",
+            "date_time": _future_iso(-2),
+            "ticket_price": 30.00,
+            "seats_available": 20,
+        },
+        headers=admin_headers,
+    )
+    client.post(
+        "/api/events",
+        json={
+            "event_code": "FUT-LATE",
+            "name": "Later Event",
+            "venue": "Arena B",
+            "category": "sports",
+            "date_time": _future_iso(15),
+            "ticket_price": 40.00,
+            "seats_available": 100,
+        },
+        headers=admin_headers,
+    )
+    client.post(
+        "/api/events",
+        json={
+            "event_code": "FUT-SOON",
+            "name": "Sooner Event",
+            "venue": "Arena A",
+            "category": "conference",
+            "date_time": _future_iso(3),
+            "ticket_price": 55.00,
+            "seats_available": 80,
+        },
+        headers=admin_headers,
+    )
+
+    response = client.get("/api/events", headers=user_headers)
+
+    assert response.status_code == 200
+    events = response.json()
+    assert [e["event_code"] for e in events] == ["FUT-SOON", "FUT-LATE"]

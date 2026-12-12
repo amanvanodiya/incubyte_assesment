@@ -123,3 +123,40 @@ def test_book_tickets_rejects_past_event_and_missing_event(
         headers=user_headers,
     )
     assert missing_resp.status_code == 404
+
+
+def test_get_my_bookings_requires_authentication(client: TestClient) -> None:
+    """GET /api/bookings/me rejects unauthenticated requests."""
+    resp = client.get("/api/bookings/me")
+    assert resp.status_code == 401
+
+
+def test_get_my_bookings_returns_only_current_users_bookings(
+    client: TestClient,
+    admin_headers: dict[str, str],
+    user_headers: dict[str, str],
+    create_test_user,
+) -> None:
+    """GET /api/bookings/me isolates bookings per user and includes event details."""
+    from app.core.security import create_access_token
+
+    other_user = create_test_user(email="other@example.com")
+    other_headers = {
+        "Authorization": f"Bearer {create_access_token(subject=str(other_user.id), role=other_user.role)}"
+    }
+
+    event1 = _create_event(client, admin_headers, code="MINE-1", price=25.00, seats=10)
+    event2 = _create_event(client, admin_headers, code="THEIRS-2", price=60.00, seats=10)
+
+    client.post(f"/api/events/{event1['id']}/book", json={"tickets": 2}, headers=user_headers)
+    client.post(f"/api/events/{event2['id']}/book", json={"tickets": 1}, headers=other_headers)
+
+    resp = client.get("/api/bookings/me", headers=user_headers)
+    assert resp.status_code == 200
+    bookings = resp.json()
+    assert len(bookings) == 1
+    assert bookings[0]["event_id"] == event1["id"]
+    assert bookings[0]["tickets"] == 2
+    assert float(bookings[0]["total_price"]) == 50.00
+    assert bookings[0]["status"] == "confirmed"
+    assert bookings[0]["event"]["event_code"] == "MINE-1"

@@ -26,13 +26,13 @@ A full-stack **Event Discovery & Ticket Booking Platform** built with **Strict T
   - `POST /api/bookings/{id}/cancel` — Owner-only cancellation before the event starts; rejects double cancellations and atomically returns tickets to `seats_available`.
 
 ### Frontend SPA (React + TypeScript + Tailwind CSS + Framer Motion)
-- **Midnight + Electric Purple + Acid Lime Design System**: Typography paired with **Space Grotesk** & **Plus Jakarta Sans**, floating glass navigation bar, and smooth `prefers-reduced-motion`-aware transitions.
-- **Immersive Homepage & Discovery**: Full-width Hero with interactive 3D digital ticket pass, glassmorphic multi-criteria Search & Filter bar, Grid/List view toggle, sorting controls, Explore Categories cards, Featured Event editorial spotlight, and Why Choose Us highlights.
-- **Event Details Landing Page (`/events/:id`)**: Full-bleed cover imagery, venue & availability breakdown, wishlist heart bookmarking, share-link copy button, sticky desktop booking panel, fixed mobile bottom CTA, and similar events.
-- **Digital Pass Booking Experience**: Interactive quantity stepper with live pricing summary transitioning into an animated Digital Pass confirmation (`#EVT-<id>` reference & QR badge). Disabled states when sold out or started.
-- **Personal Ticket Hub (`/my-bookings`)**: Tabbed experience (**All Bookings**, **Upcoming Tickets**, **Past & Cancelled**, **Saved Events**) with ticket-style cards and pre-event cancellation.
-- **Split-Screen Auth (`/login`, `/register`)**: Editorial photography paired with clean validation and quick demo login helpers.
-- **Admin Studio (`/admin`)**: Real-data KPI overview cards, category distribution breakdown, event CRUD modal, delete actions, and inline **+ Add** seat capacity controls.
+- **Light-Themed Pastel & Purple Design System**: Soft off-white (`#FAF9FF`) & crisp white (`#FFFFFF`) surfaces paired with vibrant purple (`#8155E8`), pastel category accents (lavender, blue, mint, peach, pink), **Space Grotesk**, **Manrope**, and **Plus Jakarta Sans** typography, sticky translucent white navigation bar with profile dropdown, and `prefers-reduced-motion`-aware transitions.
+- **Immersive Homepage & Discovery**: Bright pastel Hero section (*"Good Times Start With Great Plans."*) with interactive 3D digital ticket pass, crisp white Search & Filter card with active filter chips, Grid/List view toggle, sorting controls, pastel Explore Categories cards, Featured Event editorial spotlight, and Why Choose Us highlights.
+- **Event Details Landing Page (`/events/:id`)**: Full-bleed cover imagery, venue & availability breakdown, wishlist heart bookmarking, share-link copy button, sticky white booking card, fixed mobile bottom CTA, and similar events.
+- **Digital Pass Booking Experience**: Clear purple step progress indicator (**1. Select & Review → 2. Digital Pass**) with quantity stepper, live pricing summary, and animated Digital Pass confirmation (`#EVT-<id>` reference & QR badge). Disabled states when sold out or started.
+- **Personal Ticket Hub (`/my-bookings`)**: Light tabbed experience (**All Bookings**, **Upcoming Tickets**, **Past & Cancelled**, **Saved Events**) with ticket-style cards and pre-event cancellation.
+- **Split-Screen Auth (`/login`, `/register`)**: Editorial photography paired with crisp white forms, validation, and quick demo login helpers.
+- **Admin Studio (`/admin`)**: Light SaaS KPI overview cards, category distribution breakdown, event CRUD modal, delete actions, and inline **+ Add** seat capacity controls.
 
 ---
 
@@ -135,7 +135,7 @@ See [TEST_REPORT.md](TEST_REPORT.md) for the complete test execution output.
 ### How I Used AI
 - **Architecture & Planning**: Collaborated with the AI to design the layered FastAPI architecture (`routes → services → repositories → models`), PostgreSQL schema, row-level locking strategy (`SELECT ... FOR UPDATE`), and the `feature/* → development → main` TDD branching plan.
 - **Test-Driven Development (Red-Green-Refactor)**: Used AI to write failing unit and integration tests first (e.g., JWT verification, unique `event_code` enforcement, fractional/negative ticket rejection, cancellation cutoffs, and React Testing Library component specs), verified each test failed before implementing minimal passing code, and refactored shared helpers while keeping tests green.
-- **UI/UX Transformation**: Used AI to build a cohesive midnight/electric-purple/acid-lime design system with Framer Motion animations, CSS 3D ticket card interactions, Event Details landing pages, and Admin Studio analytics while strictly preserving all backend contracts and test coverage.
+- **UI/UX Transformation**: Used AI to evolve the frontend into a cohesive light-themed (`#FAF9FF` / `#FFFFFF` + `#8155E8`) design system with Framer Motion animations, CSS 3D ticket card interactions, Event Details landing pages, and Admin Studio analytics while strictly preserving all backend contracts and test coverage.
 - **Debugging & Environment Configuration**: Used AI to troubleshoot Windows PowerShell execution policies (`npm.cmd`), sandbox loopback restrictions, Vite `vite-env.d.ts` typing, `jsdom` motion/scroll mocks, and Alembic model metadata registration.
 - **Documentation & Verification**: Used AI to structure `README.md` and compile `TEST_REPORT.md` from actual test runs.
 

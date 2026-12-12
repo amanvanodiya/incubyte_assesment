@@ -112,28 +112,27 @@ TOTAL                                      601     17    97%
 ```text
 > vitest run
 
- ✓ src/tests/DesignSystem.test.tsx (4 tests) 679ms
-   ✓ Design System & Navigation > toggles saved events in WishlistContext and persists to localStorage 358ms
- ✓ src/tests/MyBookingsPage.test.tsx (1 test) 755ms
-   ✓ MyBookingsPage > shows Cancel button only for confirmed future bookings, renders tabs, and cancels on click 751ms
- ✓ src/tests/AuthPages.test.tsx (3 tests) 2283ms
-   ✓ Frontend Authentication Flows > submits login form, stores token, and navigates to dashboard 1120ms
-   ✓ Frontend Authentication Flows > validates password length on registration and submits valid form 1058ms
- ✓ src/tests/App.test.tsx (1 test) 169ms
- ✓ src/tests/AdminPage.test.tsx (1 test) 3045ms
-   ✓ AdminPage > allows admin to create, update, add seats, and delete an event 3042ms
- ✓ src/tests/EventDetailsPage.test.tsx (1 test) 893ms
-   ✓ EventDetailsPage & Multi-Step Booking Confirmation > renders event details, similar events, and displays digital pass after booking 889ms
- ✓ src/tests/EventsDashboard.test.tsx (3 tests) 2367ms
-   ✓ EventsDashboardPage > renders hero headline, events, and disables Book button for sold out or started events 644ms
-   ✓ EventsDashboardPage > allows saving an event to wishlist and booking tickets through modal 705ms
-   ✓ EventsDashboardPage > searches events via filters and Explore Categories cards, and switches grid/list view 1016ms
+ ✓ src/tests/DesignSystem.test.tsx (4 tests) 426ms
+ ✓ src/tests/MyBookingsPage.test.tsx (1 test) 409ms
+   ✓ MyBookingsPage > shows Cancel button only for confirmed future bookings, renders tabs, and cancels on click 407ms
+ ✓ src/tests/App.test.tsx (1 test) 94ms
+ ✓ src/tests/AuthPages.test.tsx (3 tests) 2042ms
+   ✓ Frontend Authentication Flows > submits login form, stores token, and navigates to dashboard 897ms
+   ✓ Frontend Authentication Flows > validates password length on registration and submits valid form 1077ms
+ ✓ src/tests/EventDetailsPage.test.tsx (1 test) 684ms
+   ✓ EventDetailsPage & Multi-Step Booking Confirmation > renders event details, similar events, and displays digital pass after booking 682ms
+ ✓ src/tests/AdminPage.test.tsx (1 test) 2445ms
+   ✓ AdminPage > allows admin to create, update, add seats, and delete an event 2442ms
+ ✓ src/tests/EventsDashboard.test.tsx (3 tests) 1937ms
+   ✓ EventsDashboardPage > renders hero headline, events, and disables Book button for sold out or started events 446ms
+   ✓ EventsDashboardPage > allows saving an event to wishlist and booking tickets through modal 790ms
+   ✓ EventsDashboardPage > searches events via filters and Explore Categories cards, and switches grid/list view 699ms
 
  Test Files  7 passed (7)
       Tests  14 passed (14)
-   Duration  15.20s
+   Duration  8.35s
 
 > tsc -b && vite build
 ✓ 2113 modules transformed.
-✓ built in 10.98s
+✓ built in 5.69s
 ```

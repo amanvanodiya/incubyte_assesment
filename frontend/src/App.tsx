@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import ScrollToTop from './components/ScrollToTop';
 import { AuthProvider } from './context/AuthContext';
 import { WishlistProvider } from './context/WishlistContext';
 import AdminPage from './pages/AdminPage';
@@ -15,6 +16,7 @@ export default function App() {
   return (
     <AuthProvider>
       <WishlistProvider>
+        <ScrollToTop />
         <div className="relative flex min-h-screen flex-col bg-[#FAF9FF] text-[#252238]">
           <Navbar />
           <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">

@@ -43,8 +43,28 @@ describe('Design System & Navigation', () => {
     expect(screen.getByTestId('saved-count')).toHaveTextContent('0');
   });
 
-  it('renders modern Navbar with Discover, Categories, My Tickets, and Admin link for admins', () => {
+  it('renders user navigation links for standard users and focused admin navigation for admins', () => {
     localStorage.setItem('eventhub_access_token', 'tok');
+    localStorage.setItem(
+      'eventhub_user',
+      JSON.stringify({ id: 2, name: 'Attendee', email: 'u@e.com', role: 'user', created_at: '' })
+    );
+
+    const { unmount } = render(
+      <MemoryRouter>
+        <AuthProvider>
+          <Navbar />
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('EventHub')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /discover/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /categories/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /my tickets/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /admin/i })).not.toBeInTheDocument();
+    unmount();
+
     localStorage.setItem(
       'eventhub_user',
       JSON.stringify({ id: 1, name: 'Admin', email: 'a@e.com', role: 'admin', created_at: '' })
@@ -58,11 +78,9 @@ describe('Design System & Navigation', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText('EventHub')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /discover/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /categories/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /my tickets/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /admin/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /admin studio/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /live events/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /my tickets/i })).not.toBeInTheDocument();
   });
 
   it('renders Footer with brand tagline and navigation links', () => {

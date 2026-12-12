@@ -52,7 +52,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-[#ECEAF2] light-nav-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <Link
-          to="/"
+          to={isAdmin ? '/admin' : '/'}
           onClick={scrollToTopSmooth}
           className="flex items-center gap-2.5 text-[#252238] group"
         >
@@ -62,31 +62,45 @@ export default function Navbar() {
           <span className="font-display text-xl font-bold tracking-tight text-[#252238]">
             EventHub
           </span>
+          {isAdmin && (
+            <span className="rounded-full bg-[#EEE7FF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8155E8]">
+              Admin
+            </span>
+          )}
         </Link>
 
         {isAuthenticated && (
           <nav className="hidden items-center gap-1.5 md:flex">
-            <NavLink to="/" end onClick={scrollToTopSmooth} className={navLinkClass}>
-              <Compass className="h-4 w-4" />
-              <span>Discover</span>
-            </NavLink>
-            <Link
-              to="/#categories"
-              onClick={() => handleHashJump('categories')}
-              className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-[#777487] transition-all hover:bg-[#EEE7FF]/70 hover:text-[#252238]"
-            >
-              <LayoutGrid className="h-4 w-4" />
-              <span>Categories</span>
-            </Link>
-            <NavLink to="/my-bookings" onClick={scrollToTopSmooth} className={navLinkClass}>
-              <Ticket className="h-4 w-4" />
-              <span>My Tickets</span>
-            </NavLink>
-            {isAdmin && (
-              <NavLink to="/admin" onClick={scrollToTopSmooth} className={navLinkClass}>
-                <ShieldCheck className="h-4 w-4" />
-                <span>Admin</span>
-              </NavLink>
+            {isAdmin ? (
+              <>
+                <NavLink to="/admin" onClick={scrollToTopSmooth} className={navLinkClass}>
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>Admin Studio</span>
+                </NavLink>
+                <NavLink to="/" end onClick={scrollToTopSmooth} className={navLinkClass}>
+                  <Compass className="h-4 w-4" />
+                  <span>Live Events</span>
+                </NavLink>
+              </>
+            ) : (
+              <>
+                <NavLink to="/" end onClick={scrollToTopSmooth} className={navLinkClass}>
+                  <Compass className="h-4 w-4" />
+                  <span>Discover</span>
+                </NavLink>
+                <Link
+                  to="/#categories"
+                  onClick={() => handleHashJump('categories')}
+                  className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-[#777487] transition-all hover:bg-[#EEE7FF]/70 hover:text-[#252238]"
+                >
+                  <LayoutGrid className="h-4 w-4" />
+                  <span>Categories</span>
+                </Link>
+                <NavLink to="/my-bookings" onClick={scrollToTopSmooth} className={navLinkClass}>
+                  <Ticket className="h-4 w-4" />
+                  <span>My Tickets</span>
+                </NavLink>
+              </>
             )}
           </nav>
         )}
@@ -94,14 +108,16 @@ export default function Navbar() {
         <div className="flex items-center gap-2.5">
           {isAuthenticated && user ? (
             <>
-              <button
-                type="button"
-                aria-label="Jump to event search"
-                onClick={() => handleHashJump('discover-search')}
-                className="hidden h-9 w-9 items-center justify-center rounded-full border border-[#ECEAF2] bg-white text-[#777487] transition hover:border-[#8155E8] hover:text-[#8155E8] sm:inline-flex"
-              >
-                <Search className="h-4 w-4" />
-              </button>
+              {!isAdmin && (
+                <button
+                  type="button"
+                  aria-label="Jump to event search"
+                  onClick={() => handleHashJump('discover-search')}
+                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-[#ECEAF2] bg-white text-[#777487] transition hover:border-[#8155E8] hover:text-[#8155E8] sm:inline-flex"
+                >
+                  <Search className="h-4 w-4" />
+                </button>
+              )}
 
               <div className="relative hidden md:block">
                 <button
@@ -123,15 +139,7 @@ export default function Navbar() {
 
                 {profileOpen && (
                   <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-[#ECEAF2] bg-white p-1.5 shadow-xl">
-                    <Link
-                      to="/my-bookings"
-                      onClick={scrollToTopSmooth}
-                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#252238] hover:bg-[#FAF9FF]"
-                    >
-                      <Ticket className="h-4 w-4 text-[#8155E8]" />
-                      <span>My Tickets</span>
-                    </Link>
-                    {isAdmin && (
+                    {isAdmin ? (
                       <Link
                         to="/admin"
                         onClick={scrollToTopSmooth}
@@ -139,6 +147,15 @@ export default function Navbar() {
                       >
                         <ShieldCheck className="h-4 w-4 text-[#8155E8]" />
                         <span>Admin Studio</span>
+                      </Link>
+                    ) : (
+                      <Link
+                        to="/my-bookings"
+                        onClick={scrollToTopSmooth}
+                        className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#252238] hover:bg-[#FAF9FF]"
+                      >
+                        <Ticket className="h-4 w-4 text-[#8155E8]" />
+                        <span>My Tickets</span>
                       </Link>
                     )}
                     <button
@@ -183,40 +200,54 @@ export default function Navbar() {
 
       {isAuthenticated && mobileOpen && (
         <div className="border-t border-[#ECEAF2] bg-white px-4 py-3 space-y-1.5 md:hidden">
-          <NavLink
-            to="/"
-            end
-            onClick={scrollToTopSmooth}
-            className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
-          >
-            <Compass className="h-4 w-4 text-[#8155E8]" />
-            <span>Discover Events</span>
-          </NavLink>
-          <button
-            type="button"
-            onClick={() => handleHashJump('categories')}
-            className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
-          >
-            <LayoutGrid className="h-4 w-4 text-[#8155E8]" />
-            <span>Categories</span>
-          </button>
-          <NavLink
-            to="/my-bookings"
-            onClick={scrollToTopSmooth}
-            className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
-          >
-            <Ticket className="h-4 w-4 text-[#8155E8]" />
-            <span>My Tickets</span>
-          </NavLink>
-          {isAdmin && (
-            <NavLink
-              to="/admin"
-              onClick={scrollToTopSmooth}
-              className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
-            >
-              <ShieldCheck className="h-4 w-4 text-[#8155E8]" />
-              <span>Admin Studio</span>
-            </NavLink>
+          {isAdmin ? (
+            <>
+              <NavLink
+                to="/admin"
+                onClick={scrollToTopSmooth}
+                className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
+              >
+                <ShieldCheck className="h-4 w-4 text-[#8155E8]" />
+                <span>Admin Studio</span>
+              </NavLink>
+              <NavLink
+                to="/"
+                end
+                onClick={scrollToTopSmooth}
+                className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
+              >
+                <Compass className="h-4 w-4 text-[#8155E8]" />
+                <span>Live Events</span>
+              </NavLink>
+            </>
+          ) : (
+            <>
+              <NavLink
+                to="/"
+                end
+                onClick={scrollToTopSmooth}
+                className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
+              >
+                <Compass className="h-4 w-4 text-[#8155E8]" />
+                <span>Discover Events</span>
+              </NavLink>
+              <button
+                type="button"
+                onClick={() => handleHashJump('categories')}
+                className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
+              >
+                <LayoutGrid className="h-4 w-4 text-[#8155E8]" />
+                <span>Categories</span>
+              </button>
+              <NavLink
+                to="/my-bookings"
+                onClick={scrollToTopSmooth}
+                className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
+              >
+                <Ticket className="h-4 w-4 text-[#8155E8]" />
+                <span>My Tickets</span>
+              </NavLink>
+            </>
           )}
           <button
             type="button"

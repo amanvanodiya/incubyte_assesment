@@ -20,8 +20,8 @@ export default function LoginPage() {
     setError(null);
     setSubmitting(true);
     try {
-      await login({ email, password });
-      navigate('/');
+      const loggedInUser = await login({ email, password });
+      navigate(loggedInUser.role === 'admin' ? '/admin' : '/');
     } catch (err) {
       setError(getApiErrorMessage(err, 'Invalid email or password'));
     } finally {

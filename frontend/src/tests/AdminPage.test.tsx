@@ -24,14 +24,27 @@ const baseEvent: EventItem = {
   updated_at: futureIso(-1),
 };
 
+const soldOutEvent: EventItem = {
+  id: 3,
+  event_code: 'SOLD-03',
+  name: 'Sold Out Tech Forum',
+  venue: 'Innovation Center',
+  category: 'conference',
+  date_time: futureIso(12),
+  ticket_price: '120.00',
+  seats_available: 0,
+  created_at: futureIso(-1),
+  updated_at: futureIso(-1),
+};
+
 describe('AdminPage', () => {
   beforeEach(() => {
     vi.resetAllMocks();
   });
 
-  it('allows admin to create, update, add seats, and delete an event', async () => {
+  it('provides Admin search/filters, KPIs, create/edit/add-seats, and safe delete confirmation', async () => {
     const user = userEvent.setup();
-    vi.mocked(eventsApi.searchEvents).mockResolvedValue([baseEvent]);
+    vi.mocked(eventsApi.searchEvents).mockResolvedValue([baseEvent, soldOutEvent]);
     vi.mocked(eventsApi.createEvent).mockResolvedValue({
       ...baseEvent,
       id: 2,
@@ -56,14 +69,21 @@ describe('AdminPage', () => {
     );
 
     expect(await screen.findByText('Admin Managed Gala')).toBeInTheDocument();
-    expect(screen.getByTestId('admin-kpi-total-events')).toHaveTextContent('1');
+    expect(screen.getByTestId('admin-kpi-total-events')).toHaveTextContent('2');
+
+    // Filter events in Admin table by search query
+    const adminSearch = screen.getByPlaceholderText(/filter by name, code, or venue/i);
+    await user.type(adminSearch, 'Gala');
+    expect(screen.queryByTestId('admin-event-row-3')).not.toBeInTheDocument();
+    await user.clear(adminSearch);
+    expect(screen.getByTestId('admin-event-row-3')).toBeInTheDocument();
 
     // Create event
     await user.click(screen.getByRole('button', { name: /add event/i }));
     await user.type(screen.getByLabelText(/event code/i), 'NEW-99');
     await user.type(screen.getByLabelText(/event name/i), 'New Tech Expo');
     await user.type(screen.getByLabelText(/venue/i), 'Expo Hall');
-    await user.selectOptions(screen.getByLabelText(/category/i), 'conference');
+    await user.selectOptions(screen.getByLabelText(/^category$/i), 'conference');
     await user.type(screen.getByLabelText(/date & time/i), '2027-06-15T19:00');
     await user.clear(screen.getByLabelText(/ticket price/i));
     await user.type(screen.getByLabelText(/ticket price/i), '75');
@@ -105,8 +125,11 @@ describe('AdminPage', () => {
     });
     expect(within(updatedRow1).getByText('90')).toBeInTheDocument();
 
-    // Delete event
+    // Safe delete confirmation modal
     await user.click(within(updatedRow1).getByRole('button', { name: /delete/i }));
+    expect(eventsApi.deleteEvent).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: /confirm delete/i }));
+
     await waitFor(() => {
       expect(eventsApi.deleteEvent).toHaveBeenCalledWith(1);
     });

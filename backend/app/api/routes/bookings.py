@@ -46,3 +46,14 @@ def get_my_bookings(
     """View all bookings belonging to the currently logged-in user."""
     bookings = booking_service.get_user_bookings(current_user.id)
     return [BookingResponse.model_validate(b) for b in bookings]
+
+
+@router.post("/bookings/{booking_id}/cancel", response_model=BookingResponse)
+def cancel_booking(
+    booking_id: int,
+    current_user: User = Depends(get_current_user),
+    booking_service: BookingService = Depends(get_booking_service),
+) -> BookingResponse:
+    """Cancel a booking owned by the logged-in user before the event starts."""
+    booking = booking_service.cancel_booking(booking_id=booking_id, user=current_user)
+    return BookingResponse.model_validate(booking)

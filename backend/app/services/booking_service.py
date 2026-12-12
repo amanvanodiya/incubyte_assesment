@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 from decimal import Decimal
 
-from app.core.exceptions import NotFoundError, ValidationError
+from app.core.exceptions import ConflictError, ForbiddenError, NotFoundError, ValidationError
 from app.models.booking import Booking, BookingStatus
 from app.models.user import User
 from app.repositories.booking_repository import BookingRepository
@@ -47,3 +47,26 @@ class BookingService:
     def get_user_bookings(self, user_id: int) -> list[Booking]:
         """Return all bookings belonging to the specified user."""
         return self._booking_repo.list_by_user(user_id)
+
+    def cancel_booking(self, *, booking_id: int, user: User) -> Booking:
+        """Cancel a confirmed future booking owned by user and restore event seats."""
+        booking = self._booking_repo.get_booking_for_update(booking_id)
+        if booking is None:
+            raise NotFoundError(f"Booking {booking_id} not found")
+
+        if booking.user_id != user.id:
+            raise ForbiddenError("You can only cancel your own bookings")
+
+        if booking.status == BookingStatus.CANCELLED.value:
+            raise ConflictError("Booking is already cancelled")
+
+        event = self._booking_repo.get_event_for_update(booking.event_id)
+        if event is None:
+            raise NotFoundError(f"Event {booking.event_id} not found")
+
+        if event.date_time <= datetime.now(timezone.utc):
+            raise ValidationError("Cannot cancel a booking after the event has started")
+
+        booking.status = BookingStatus.CANCELLED.value
+        event.seats_available += booking.tickets
+        return self._booking_repo.save_and_commit(booking)

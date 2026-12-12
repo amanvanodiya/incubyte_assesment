@@ -18,6 +18,11 @@ class BookingRepository:
         stmt = select(Event).where(Event.id == event_id).with_for_update()
         return self._db.scalar(stmt)
 
+    def get_booking_for_update(self, booking_id: int) -> Booking | None:
+        """Fetch a booking with a PostgreSQL FOR UPDATE row lock."""
+        stmt = select(Booking).where(Booking.id == booking_id).with_for_update()
+        return self._db.scalar(stmt)
+
     def list_by_user(self, user_id: int) -> list[Booking]:
         """Return all bookings made by a user, newest first, with event details."""
         stmt = (
@@ -31,6 +36,12 @@ class BookingRepository:
     def create_and_commit(self, booking: Booking) -> Booking:
         """Persist a booking and commit the enclosing transaction."""
         self._db.add(booking)
+        self._db.commit()
+        self._db.refresh(booking)
+        return booking
+
+    def save_and_commit(self, booking: Booking) -> Booking:
+        """Commit pending changes on an existing booking and its locked event."""
         self._db.commit()
         self._db.refresh(booking)
         return booking

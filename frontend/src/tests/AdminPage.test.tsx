@@ -198,4 +198,27 @@ describe('AdminPage', () => {
     expect(screen.getByText(/category distribution/i)).toBeInTheDocument();
     expect(screen.getByText(/upcoming event schedule/i)).toBeInTheDocument();
   });
+
+  it('prevents adding an event for a past date and shows validation error', async () => {
+    const user = userEvent.setup();
+    vi.mocked(eventsApi.searchEvents).mockResolvedValue([]);
+
+    render(
+      <MemoryRouter>
+        <AdminPage />
+      </MemoryRouter>
+    );
+
+    await screen.findByText(/no events created yet/i);
+    await user.click(screen.getByRole('button', { name: /add event/i }));
+
+    await user.type(screen.getByLabelText(/event code/i), 'PAST-99');
+    await user.type(screen.getByLabelText(/event name/i), 'Retro Past Show');
+    await user.type(screen.getByLabelText(/venue/i), 'Old Arena');
+    await user.type(screen.getByLabelText(/date & time/i), '2020-01-15T18:00');
+    await user.click(screen.getByRole('button', { name: /create event/i }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/past/i);
+    expect(eventsApi.createEvent).not.toHaveBeenCalled();
+  });
 });

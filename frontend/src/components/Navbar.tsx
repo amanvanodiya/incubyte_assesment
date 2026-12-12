@@ -19,6 +19,21 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
 
+  const scrollToTopSmooth = () => {
+    setMobileOpen(false);
+    setProfileOpen(false);
+    window.scrollTo?.({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleHashJump = (sectionId: string) => {
+    setMobileOpen(false);
+    setProfileOpen(false);
+    navigate(`/#${sectionId}`);
+    window.setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView?.({ behavior: 'smooth' });
+    }, 60);
+  };
+
   const handleLogout = () => {
     logout();
     setMobileOpen(false);
@@ -36,7 +51,11 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#ECEAF2] light-nav-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link to="/" className="flex items-center gap-2.5 text-[#252238] group">
+        <Link
+          to="/"
+          onClick={scrollToTopSmooth}
+          className="flex items-center gap-2.5 text-[#252238] group"
+        >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#8155E8] to-[#9B6DFF] shadow-md shadow-[#8155E8]/25 transition-transform group-hover:scale-105">
             <Ticket className="h-5 w-5 text-white" />
           </span>
@@ -47,23 +66,24 @@ export default function Navbar() {
 
         {isAuthenticated && (
           <nav className="hidden items-center gap-1.5 md:flex">
-            <NavLink to="/" end className={navLinkClass}>
+            <NavLink to="/" end onClick={scrollToTopSmooth} className={navLinkClass}>
               <Compass className="h-4 w-4" />
               <span>Discover</span>
             </NavLink>
-            <a
-              href="/#categories"
+            <Link
+              to="/#categories"
+              onClick={() => handleHashJump('categories')}
               className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-[#777487] transition-all hover:bg-[#EEE7FF]/70 hover:text-[#252238]"
             >
               <LayoutGrid className="h-4 w-4" />
               <span>Categories</span>
-            </a>
-            <NavLink to="/my-bookings" className={navLinkClass}>
+            </Link>
+            <NavLink to="/my-bookings" onClick={scrollToTopSmooth} className={navLinkClass}>
               <Ticket className="h-4 w-4" />
               <span>My Tickets</span>
             </NavLink>
             {isAdmin && (
-              <NavLink to="/admin" className={navLinkClass}>
+              <NavLink to="/admin" onClick={scrollToTopSmooth} className={navLinkClass}>
                 <ShieldCheck className="h-4 w-4" />
                 <span>Admin</span>
               </NavLink>
@@ -74,13 +94,14 @@ export default function Navbar() {
         <div className="flex items-center gap-2.5">
           {isAuthenticated && user ? (
             <>
-              <a
-                href="/#discover-search"
+              <button
+                type="button"
                 aria-label="Jump to event search"
+                onClick={() => handleHashJump('discover-search')}
                 className="hidden h-9 w-9 items-center justify-center rounded-full border border-[#ECEAF2] bg-white text-[#777487] transition hover:border-[#8155E8] hover:text-[#8155E8] sm:inline-flex"
               >
                 <Search className="h-4 w-4" />
-              </a>
+              </button>
 
               <div className="relative hidden md:block">
                 <button
@@ -104,7 +125,7 @@ export default function Navbar() {
                   <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-[#ECEAF2] bg-white p-1.5 shadow-xl">
                     <Link
                       to="/my-bookings"
-                      onClick={() => setProfileOpen(false)}
+                      onClick={scrollToTopSmooth}
                       className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#252238] hover:bg-[#FAF9FF]"
                     >
                       <Ticket className="h-4 w-4 text-[#8155E8]" />
@@ -113,7 +134,7 @@ export default function Navbar() {
                     {isAdmin && (
                       <Link
                         to="/admin"
-                        onClick={() => setProfileOpen(false)}
+                        onClick={scrollToTopSmooth}
                         className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#252238] hover:bg-[#FAF9FF]"
                       >
                         <ShieldCheck className="h-4 w-4 text-[#8155E8]" />
@@ -165,23 +186,23 @@ export default function Navbar() {
           <NavLink
             to="/"
             end
-            onClick={() => setMobileOpen(false)}
+            onClick={scrollToTopSmooth}
             className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
           >
             <Compass className="h-4 w-4 text-[#8155E8]" />
             <span>Discover Events</span>
           </NavLink>
-          <a
-            href="/#categories"
-            onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
+          <button
+            type="button"
+            onClick={() => handleHashJump('categories')}
+            className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
           >
             <LayoutGrid className="h-4 w-4 text-[#8155E8]" />
             <span>Categories</span>
-          </a>
+          </button>
           <NavLink
             to="/my-bookings"
-            onClick={() => setMobileOpen(false)}
+            onClick={scrollToTopSmooth}
             className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
           >
             <Ticket className="h-4 w-4 text-[#8155E8]" />
@@ -190,7 +211,7 @@ export default function Navbar() {
           {isAdmin && (
             <NavLink
               to="/admin"
-              onClick={() => setMobileOpen(false)}
+              onClick={scrollToTopSmooth}
               className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#252238] hover:bg-[#FAF9FF]"
             >
               <ShieldCheck className="h-4 w-4 text-[#8155E8]" />

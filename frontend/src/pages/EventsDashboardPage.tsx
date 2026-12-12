@@ -230,7 +230,7 @@ export default function EventsDashboardPage() {
       {/* CLEAN WHITE SEARCH CONTAINER */}
       <section
         id="discover-search"
-        className="rounded-3xl border border-[#ECEAF2] bg-white p-5 card-shadow-soft sm:p-6"
+        className="scroll-mt-24 rounded-3xl border border-[#ECEAF2] bg-white p-5 card-shadow-soft sm:p-6"
       >
         <form onSubmit={handleSearch} className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -382,7 +382,7 @@ export default function EventsDashboardPage() {
       )}
 
       {/* TRENDING & DISCOVERY GRID */}
-      <section id="events-feed" className="space-y-6">
+      <section id="events-feed" className="scroll-mt-24 space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8155E8]">
@@ -484,7 +484,7 @@ export default function EventsDashboardPage() {
       </section>
 
       {/* EXPLORE PASTEL CATEGORIES */}
-      <section id="categories" className="space-y-6">
+      <section id="categories" className="scroll-mt-24 space-y-6">
         <div>
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8155E8]">
             Curated Vibes

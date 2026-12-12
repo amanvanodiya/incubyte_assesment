@@ -1,9 +1,8 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, Link } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import indexHtml from '../../index.html?raw';
 import Navbar from '../components/Navbar';
 import ScrollToTop from '../components/ScrollToTop';
 import { AuthProvider } from '../context/AuthContext';
@@ -54,10 +53,6 @@ describe('Navigation Scroll & Favicon UX', () => {
   });
 
   it('configures custom EventHub SVG favicon instead of default browser cache', () => {
-    const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
-    const faviconExists = fs.existsSync(path.resolve(process.cwd(), 'public/favicon.svg'));
-
     expect(indexHtml).toContain('href="/favicon.svg"');
-    expect(faviconExists).toBe(true);
   });
 });

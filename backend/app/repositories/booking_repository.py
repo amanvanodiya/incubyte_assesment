@@ -45,3 +45,9 @@ class BookingRepository:
         self._db.commit()
         self._db.refresh(booking)
         return booking
+
+    def save_event_and_commit(self, event: Event) -> Event:
+        """Commit pending changes on a locked event record."""
+        self._db.commit()
+        self._db.refresh(event)
+        return event

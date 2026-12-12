@@ -13,6 +13,12 @@ class BookTicketsRequest(BaseModel):
     tickets: StrictInt = Field(..., ge=1)
 
 
+class AddSeatsRequest(BaseModel):
+    """Payload for admins to add available seats to an event."""
+
+    seats: StrictInt = Field(..., ge=1)
+
+
 class BookingResponse(BaseModel):
     """Serialized booking record including snapshot pricing and event details."""
 

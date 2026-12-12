@@ -5,9 +5,10 @@ from decimal import Decimal
 
 from app.core.exceptions import ConflictError, ForbiddenError, NotFoundError, ValidationError
 from app.models.booking import Booking, BookingStatus
+from app.models.event import Event
 from app.models.user import User
 from app.repositories.booking_repository import BookingRepository
-from app.schemas.booking import BookTicketsRequest
+from app.schemas.booking import AddSeatsRequest, BookTicketsRequest
 
 
 class BookingService:
@@ -70,3 +71,12 @@ class BookingService:
         booking.status = BookingStatus.CANCELLED.value
         event.seats_available += booking.tickets
         return self._booking_repo.save_and_commit(booking)
+
+    def add_seats(self, *, event_id: int, payload: AddSeatsRequest) -> Event:
+        """Atomically add available seats to an event (Admin only)."""
+        event = self._booking_repo.get_event_for_update(event_id)
+        if event is None:
+            raise NotFoundError(f"Event {event_id} not found")
+
+        event.seats_available += payload.seats
+        return self._booking_repo.save_event_and_commit(event)

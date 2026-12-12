@@ -160,3 +160,106 @@ def test_get_my_bookings_returns_only_current_users_bookings(
     assert float(bookings[0]["total_price"]) == 50.00
     assert bookings[0]["status"] == "confirmed"
     assert bookings[0]["event"]["event_code"] == "MINE-1"
+
+
+def test_cancel_booking_marks_cancelled_and_restores_seats(
+    client: TestClient,
+    admin_headers: dict[str, str],
+    user_headers: dict[str, str],
+) -> None:
+    """Cancelling sets status=cancelled and returns tickets to seats_available."""
+    event = _create_event(client, admin_headers, code="CANC-01", seats=10)
+    booking = client.post(
+        f"/api/events/{event['id']}/book",
+        json={"tickets": 4},
+        headers=user_headers,
+    ).json()
+
+    cancel_resp = client.post(
+        f"/api/bookings/{booking['id']}/cancel",
+        headers=user_headers,
+    )
+    assert cancel_resp.status_code == 200
+    assert cancel_resp.json()["status"] == "cancelled"
+
+    events = client.get("/api/events", headers=user_headers).json()
+    assert next(e for e in events if e["id"] == event["id"])["seats_available"] == 10
+
+
+def test_cancel_booking_cannot_cancel_twice(
+    client: TestClient,
+    admin_headers: dict[str, str],
+    user_headers: dict[str, str],
+) -> None:
+    """Attempting to cancel an already cancelled booking is rejected without inflating seats."""
+    event = _create_event(client, admin_headers, code="CANC-02", seats=10)
+    booking = client.post(
+        f"/api/events/{event['id']}/book",
+        json={"tickets": 3},
+        headers=user_headers,
+    ).json()
+
+    first_cancel = client.post(f"/api/bookings/{booking['id']}/cancel", headers=user_headers)
+    assert first_cancel.status_code == 200
+
+    second_cancel = client.post(f"/api/bookings/{booking['id']}/cancel", headers=user_headers)
+    assert second_cancel.status_code == 409
+
+    events = client.get("/api/events", headers=user_headers).json()
+    assert next(e for e in events if e["id"] == event["id"])["seats_available"] == 10
+
+
+def test_cancel_booking_forbidden_for_other_user_even_admin(
+    client: TestClient,
+    admin_headers: dict[str, str],
+    user_headers: dict[str, str],
+    create_test_user,
+) -> None:
+    """Only the booking creator may cancel it; other users and admins get 403."""
+    from app.core.security import create_access_token
+
+    other = create_test_user(email="stranger@example.com")
+    other_headers = {
+        "Authorization": f"Bearer {create_access_token(subject=str(other.id), role=other.role)}"
+    }
+
+    event = _create_event(client, admin_headers, code="CANC-03", seats=10)
+    booking = client.post(
+        f"/api/events/{event['id']}/book",
+        json={"tickets": 2},
+        headers=user_headers,
+    ).json()
+
+    other_attempt = client.post(f"/api/bookings/{booking['id']}/cancel", headers=other_headers)
+    assert other_attempt.status_code == 403
+
+    admin_attempt = client.post(f"/api/bookings/{booking['id']}/cancel", headers=admin_headers)
+    assert admin_attempt.status_code == 403
+
+
+def test_cancel_booking_rejected_after_event_start_and_404_when_missing(
+    client: TestClient,
+    admin_headers: dict[str, str],
+    user_headers: dict[str, str],
+) -> None:
+    """Bookings cannot be cancelled once the event has started, and missing IDs return 404."""
+    event = _create_event(client, admin_headers, code="CANC-04", seats=10, days=5)
+    booking = client.post(
+        f"/api/events/{event['id']}/book",
+        json={"tickets": 2},
+        headers=user_headers,
+    ).json()
+
+    # Move event start time into the past to simulate event already started
+    client.put(
+        f"/api/events/{event['id']}",
+        json={"date_time": _dt(-1)},
+        headers=admin_headers,
+    )
+
+    late_cancel = client.post(f"/api/bookings/{booking['id']}/cancel", headers=user_headers)
+    assert late_cancel.status_code == 400
+    assert "started" in late_cancel.json()["detail"].lower()
+
+    missing_cancel = client.post("/api/bookings/99999/cancel", headers=user_headers)
+    assert missing_cancel.status_code == 404

@@ -37,6 +37,22 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    if (!eventCode.trim() || !name.trim() || !venue.trim()) {
+      setError('Please complete all required event details.');
+      return;
+    }
+
+    const parsedDate = new Date(dateTime);
+    if (!dateTime || Number.isNaN(parsedDate.getTime())) {
+      setError('Please select a valid event date and time.');
+      return;
+    }
+    if (!isEditing && parsedDate.getTime() <= Date.now()) {
+      setError('Event date and time cannot be in the past.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       await onSave(
@@ -45,7 +61,7 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
           name: name.trim(),
           venue: venue.trim(),
           category: category.trim(),
-          date_time: new Date(dateTime).toISOString(),
+          date_time: parsedDate.toISOString(),
           ticket_price: Number(ticketPrice),
           seats_available: Number(seatsAvailable),
         },
@@ -87,7 +103,7 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="admin-event-code" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#777487]">
@@ -160,6 +176,7 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
               id="admin-event-datetime"
               type="datetime-local"
               required
+              min={!isEditing ? toDatetimeLocalValue(new Date().toISOString()) : undefined}
               value={dateTime}
               onChange={(e) => setDateTime(e.target.value)}
               className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] px-3.5 py-2.5 text-sm text-[#252238] focus:border-[#8155E8] focus:bg-white focus:outline-none"

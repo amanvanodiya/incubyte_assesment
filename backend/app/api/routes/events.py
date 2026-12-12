@@ -3,7 +3,7 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from app.api.deps import require_admin
+from app.api.deps import get_current_user, require_admin
 from app.core.database import get_db
 from app.models.user import User
 from app.repositories.event_repository import EventRepository
@@ -16,6 +16,16 @@ router = APIRouter(prefix="/api/events", tags=["events"])
 def get_event_service(db: Session = Depends(get_db)) -> EventService:
     """Construct EventService with request-scoped EventRepository."""
     return EventService(EventRepository(db))
+
+
+@router.get("", response_model=list[EventResponse])
+def list_events(
+    _current_user: User = Depends(get_current_user),
+    event_service: EventService = Depends(get_event_service),
+) -> list[EventResponse]:
+    """View all upcoming events (Authenticated users)."""
+    events = event_service.list_upcoming_events()
+    return [EventResponse.model_validate(event) for event in events]
 
 
 @router.post("", response_model=EventResponse, status_code=status.HTTP_201_CREATED)

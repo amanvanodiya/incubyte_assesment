@@ -1,5 +1,7 @@
 """Business logic service for Event management."""
 
+from datetime import datetime, timezone
+
 from app.core.exceptions import ConflictError
 from app.models.event import Event
 from app.repositories.event_repository import EventRepository
@@ -11,6 +13,10 @@ class EventService:
 
     def __init__(self, event_repo: EventRepository) -> None:
         self._event_repo = event_repo
+
+    def list_upcoming_events(self) -> list[Event]:
+        """Return all upcoming events relative to current UTC time."""
+        return self._event_repo.list_upcoming(datetime.now(timezone.utc))
 
     def create_event(self, payload: EventCreateRequest) -> Event:
         """Create a new event while enforcing unique event_code."""

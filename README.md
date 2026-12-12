@@ -4,7 +4,7 @@
 > *Discover experiences. Find your people. Make memories.*
 
 [![Backend Tests](https://img.shields.io/badge/Backend%20Tests-48%20Passed%20(97%25%20cov)-brightgreen)]()
-[![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-17%20Passed-brightgreen)]()
+[![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-18%20Passed-brightgreen)]()
 [![Stack](https://img.shields.io/badge/Stack-FastAPI%20%7C%20PostgreSQL%20%7C%20React%20%7C%20Tailwind-8155E8)]()
 [![Workflow](https://img.shields.io/badge/TDD-Red--Green--Refactor-blueviolet)]()
 
@@ -190,7 +190,7 @@ Open `http://localhost:5173` in your browser.
 cd backend
 .\.venv\Scripts\pytest.exe --cov=app --cov-report=term-missing
 
-# Frontend (17 tests across 8 files + TypeScript & Vite production build)
+# Frontend (18 tests across 8 files + TypeScript & Vite production build)
 cd frontend
 npm test
 npm run build

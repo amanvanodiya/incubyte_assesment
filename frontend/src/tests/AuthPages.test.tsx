@@ -77,6 +77,40 @@ describe('Frontend Authentication Flows', () => {
     expect(localStorage.getItem('eventhub_access_token')).toBe('jwt-token-123');
   });
 
+  it('redirects admin users directly to /admin studio on login', async () => {
+    const user = userEvent.setup();
+    vi.mocked(authApi.loginUser).mockResolvedValue({
+      access_token: 'admin-token-123',
+      token_type: 'bearer',
+      user: {
+        id: 99,
+        name: 'System Admin',
+        email: 'admin@eventhub.com',
+        role: 'admin',
+        created_at: '2026-12-12T00:00:00Z',
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/login']}>
+        <AuthProvider>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/admin" element={<div>Admin Studio Page</div>} />
+          </Routes>
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    await user.type(screen.getByLabelText(/email/i), 'admin@eventhub.com');
+    await user.type(screen.getByLabelText(/password/i), 'Admin@123');
+    await user.click(screen.getByRole('button', { name: /sign in/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText('Admin Studio Page')).toBeInTheDocument();
+    });
+  });
+
   it('validates password length on registration and submits valid form', async () => {
     const user = userEvent.setup();
     vi.mocked(authApi.registerUser).mockResolvedValue({

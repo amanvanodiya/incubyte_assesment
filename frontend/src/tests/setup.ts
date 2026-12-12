@@ -26,4 +26,6 @@ if (typeof window !== 'undefined') {
       value: MockIntersectionObserver,
     });
   }
+
+  window.scrollTo = () => {};
 }

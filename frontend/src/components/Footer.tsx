@@ -27,14 +27,14 @@ export default function Footer() {
           </h3>
           <ul className="space-y-2 text-sm text-[#777487]">
             <li>
-              <Link to="/" className="transition hover:text-[#252238]">
+              <Link to="/" onClick={() => window.scrollTo?.({ top: 0, behavior: 'smooth' })} className="transition hover:text-[#252238]">
                 Discover Events
               </Link>
             </li>
             <li>
-              <a href="/#categories" className="transition hover:text-[#252238]">
+              <Link to="/#categories" className="transition hover:text-[#252238]">
                 Categories
-              </a>
+              </Link>
             </li>
             <li>
               <Link to="/my-bookings" className="transition hover:text-[#252238]">

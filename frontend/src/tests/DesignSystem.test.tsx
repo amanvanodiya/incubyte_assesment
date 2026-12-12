@@ -6,7 +6,7 @@ import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
 import { AuthProvider } from '../context/AuthContext';
 import { WishlistProvider, useWishlist } from '../context/WishlistContext';
-import { getEventVisual } from '../utils/eventMedia';
+import { EXPLORE_CATEGORIES, getEventVisual } from '../utils/eventMedia';
 
 function WishlistHarness() {
   const { savedIds, toggleSaved, isSaved } = useWishlist();
@@ -76,12 +76,14 @@ describe('Design System & Navigation', () => {
     expect(screen.getByRole('link', { name: /discover events/i })).toBeInTheDocument();
   });
 
-  it('resolves category visuals and fallback gracefully', () => {
+  it('resolves category visuals with pastel light-theme styling and fallback gracefully', () => {
     const concert = getEventVisual({ id: 1, category: 'concert' });
     const unknown = getEventVisual({ id: 99, category: 'underground' });
 
     expect(concert.imageUrl).toContain('https://');
     expect(concert.badgeClass).toBeTruthy();
+    expect(concert.pastelBg).toBeTruthy();
     expect(unknown.gradientClass).toBeTruthy();
+    expect(EXPLORE_CATEGORIES.every((c) => c.pastelCardClass)).toBe(true);
   });
 });

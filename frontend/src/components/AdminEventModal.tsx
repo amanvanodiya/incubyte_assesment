@@ -64,25 +64,25 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-event-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#252238]/45 p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-lg rounded-3xl border border-white/15 bg-[#11111A] p-6 shadow-2xl">
+      <div className="w-full max-w-lg rounded-3xl border border-[#ECEAF2] bg-white p-6 shadow-2xl">
         <div className="flex items-center justify-between">
-          <h2 id="admin-event-modal-title" className="font-display text-xl font-bold text-white">
+          <h2 id="admin-event-modal-title" className="font-display text-xl font-bold text-[#252238]">
             {isEditing ? 'Edit Event' : 'Create New Event'}
           </h2>
           <button
             type="button"
             aria-label="Close modal"
             onClick={onClose}
-            className="rounded-full p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
+            className="rounded-full p-1.5 text-[#777487] hover:bg-[#FAF9FF] hover:text-[#252238]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {error && (
-          <div role="alert" className="mt-4 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300">
+          <div role="alert" className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700">
             {error}
           </div>
         )}
@@ -90,7 +90,7 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="admin-event-code" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+              <label htmlFor="admin-event-code" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#777487]">
                 Event Code
               </label>
               <input
@@ -100,19 +100,19 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
                 value={eventCode}
                 onChange={(e) => setEventCode(e.target.value)}
                 placeholder="CON-2027-09"
-                className="w-full rounded-2xl border border-white/10 bg-[#08080D] px-3.5 py-2.5 text-sm text-white focus:border-[#C4FF4D] focus:outline-none"
+                className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] px-3.5 py-2.5 text-sm text-[#252238] focus:border-[#8155E8] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="admin-event-category" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+              <label htmlFor="admin-event-category" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#777487]">
                 Category
               </label>
               <select
                 id="admin-event-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-2xl border border-white/10 bg-[#08080D] px-3.5 py-2.5 text-sm text-white focus:border-[#C4FF4D] focus:outline-none"
+                className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] px-3.5 py-2.5 text-sm text-[#252238] focus:border-[#8155E8] focus:bg-white focus:outline-none"
               >
                 <option value="concert">Concert</option>
                 <option value="conference">Conference</option>
@@ -123,7 +123,7 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
           </div>
 
           <div>
-            <label htmlFor="admin-event-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+            <label htmlFor="admin-event-name" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#777487]">
               Event Name
             </label>
             <input
@@ -133,12 +133,12 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Global AI Conference"
-              className="w-full rounded-2xl border border-white/10 bg-[#08080D] px-3.5 py-2.5 text-sm text-white focus:border-[#C4FF4D] focus:outline-none"
+              className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] px-3.5 py-2.5 text-sm text-[#252238] focus:border-[#8155E8] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="admin-event-venue" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+            <label htmlFor="admin-event-venue" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#777487]">
               Venue
             </label>
             <input
@@ -148,12 +148,12 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
               value={venue}
               onChange={(e) => setVenue(e.target.value)}
               placeholder="Grand Convention Hall"
-              className="w-full rounded-2xl border border-white/10 bg-[#08080D] px-3.5 py-2.5 text-sm text-white focus:border-[#C4FF4D] focus:outline-none"
+              className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] px-3.5 py-2.5 text-sm text-[#252238] focus:border-[#8155E8] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="admin-event-datetime" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+            <label htmlFor="admin-event-datetime" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#777487]">
               Date &amp; Time
             </label>
             <input
@@ -162,13 +162,13 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
               required
               value={dateTime}
               onChange={(e) => setDateTime(e.target.value)}
-              className="w-full rounded-2xl border border-white/10 bg-[#08080D] px-3.5 py-2.5 text-sm text-white focus:border-[#C4FF4D] focus:outline-none"
+              className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] px-3.5 py-2.5 text-sm text-[#252238] focus:border-[#8155E8] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="admin-event-price" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+              <label htmlFor="admin-event-price" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#777487]">
                 Ticket Price ($)
               </label>
               <input
@@ -179,12 +179,12 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
                 required
                 value={ticketPrice}
                 onChange={(e) => setTicketPrice(e.target.value)}
-                className="w-full rounded-2xl border border-white/10 bg-[#08080D] px-3.5 py-2.5 text-sm text-white focus:border-[#C4FF4D] focus:outline-none"
+                className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] px-3.5 py-2.5 text-sm text-[#252238] focus:border-[#8155E8] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="admin-event-seats" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+              <label htmlFor="admin-event-seats" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#777487]">
                 Seats Available
               </label>
               <input
@@ -195,7 +195,7 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
                 required
                 value={seatsAvailable}
                 onChange={(e) => setSeatsAvailable(e.target.value)}
-                className="w-full rounded-2xl border border-white/10 bg-[#08080D] px-3.5 py-2.5 text-sm text-white focus:border-[#C4FF4D] focus:outline-none"
+                className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] px-3.5 py-2.5 text-sm text-[#252238] focus:border-[#8155E8] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -204,14 +204,14 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/10"
+              className="rounded-full border border-[#ECEAF2] bg-[#FAF9FF] px-5 py-2.5 text-sm font-semibold text-[#777487] hover:text-[#252238]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-full bg-[#C4FF4D] px-6 py-2.5 text-sm font-bold text-[#08080D] hover:brightness-95 disabled:opacity-60"
+              className="rounded-full bg-[#8155E8] px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-[#8155E8]/25 hover:bg-[#7143DF] disabled:opacity-60"
             >
               {submitting ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Event'}
             </button>

@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as bookingsApi from '../api/bookingsApi';
 import * as eventsApi from '../api/eventsApi';
 import { AuthProvider } from '../context/AuthContext';
+import { WishlistProvider } from '../context/WishlistContext';
 import EventsDashboardPage from '../pages/EventsDashboardPage';
 import type { EventItem } from '../types';
 
@@ -53,8 +54,21 @@ const sampleEvents: EventItem[] = [
   },
 ];
 
+function renderDashboard() {
+  return render(
+    <MemoryRouter>
+      <AuthProvider>
+        <WishlistProvider>
+          <EventsDashboardPage />
+        </WishlistProvider>
+      </AuthProvider>
+    </MemoryRouter>
+  );
+}
+
 describe('EventsDashboardPage', () => {
   beforeEach(() => {
+    localStorage.clear();
     vi.resetAllMocks();
     localStorage.setItem('eventhub_access_token', 'test-token');
     localStorage.setItem(
@@ -63,19 +77,15 @@ describe('EventsDashboardPage', () => {
     );
   });
 
-  it('displays events and disables Book button for sold out or started events', async () => {
+  it('renders hero headline, events, and disables Book button for sold out or started events', async () => {
     vi.mocked(eventsApi.fetchUpcomingEvents).mockResolvedValue(sampleEvents);
 
-    render(
-      <MemoryRouter>
-        <AuthProvider>
-          <EventsDashboardPage />
-        </AuthProvider>
-      </MemoryRouter>
-    );
+    renderDashboard();
 
-    expect(await screen.findByText('Indie Rock Live')).toBeInTheDocument();
-    expect(screen.getByText('Sold Out Symphony')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /find your next unforgettable experience/i })
+    ).toBeInTheDocument();
+    expect(await screen.findByText('Sold Out Symphony')).toBeInTheDocument();
     expect(screen.getByText('Already Started Meetup')).toBeInTheDocument();
 
     const availableCard = screen.getByTestId('event-card-1');
@@ -85,9 +95,13 @@ describe('EventsDashboardPage', () => {
     expect(within(availableCard).getByRole('button', { name: /book/i })).toBeEnabled();
     expect(within(soldOutCard).getByRole('button', { name: /sold out/i })).toBeDisabled();
     expect(within(startedCard).getByRole('button', { name: /started/i })).toBeDisabled();
+    expect(within(availableCard).getByRole('link', { name: /view event/i })).toHaveAttribute(
+      'href',
+      '/events/1'
+    );
   });
 
-  it('allows booking tickets through modal and updates remaining seats', async () => {
+  it('allows saving an event to wishlist and booking tickets through modal', async () => {
     const user = userEvent.setup();
     vi.mocked(eventsApi.fetchUpcomingEvents).mockResolvedValue([sampleEvents[0]]);
     vi.mocked(bookingsApi.bookTickets).mockResolvedValue({
@@ -100,15 +114,13 @@ describe('EventsDashboardPage', () => {
       status: 'confirmed',
     });
 
-    render(
-      <MemoryRouter>
-        <AuthProvider>
-          <EventsDashboardPage />
-        </AuthProvider>
-      </MemoryRouter>
-    );
+    renderDashboard();
 
     const card = await screen.findByTestId('event-card-1');
+    const saveButton = within(card).getByRole('button', { name: /save event/i });
+    await user.click(saveButton);
+    expect(saveButton).toHaveAttribute('aria-pressed', 'true');
+
     await user.click(within(card).getByRole('button', { name: /book/i }));
 
     const qtyInput = screen.getByLabelText(/number of tickets/i);
@@ -119,23 +131,17 @@ describe('EventsDashboardPage', () => {
     await waitFor(() => {
       expect(bookingsApi.bookTickets).toHaveBeenCalledWith(1, 2);
     });
-    expect(await screen.findByText(/10 seats left/i)).toBeInTheDocument();
+    expect(within(card).getByText(/10 seats left/i)).toBeInTheDocument();
   });
 
-  it('searches events by name, category, and price filters', async () => {
+  it('searches events via filters and Explore Categories cards, and switches grid/list view', async () => {
     const user = userEvent.setup();
     vi.mocked(eventsApi.fetchUpcomingEvents).mockResolvedValue(sampleEvents);
     vi.mocked(eventsApi.searchEvents).mockResolvedValue([sampleEvents[0]]);
 
-    render(
-      <MemoryRouter>
-        <AuthProvider>
-          <EventsDashboardPage />
-        </AuthProvider>
-      </MemoryRouter>
-    );
+    renderDashboard();
 
-    await screen.findByText('Indie Rock Live');
+    await screen.findByText('Sold Out Symphony');
 
     await user.type(screen.getByPlaceholderText(/search event name/i), 'Rock');
     await user.selectOptions(screen.getByLabelText(/category/i), 'concert');
@@ -144,6 +150,16 @@ describe('EventsDashboardPage', () => {
     await waitFor(() => {
       expect(eventsApi.searchEvents).toHaveBeenCalledWith(
         expect.objectContaining({ name: 'Rock', category: 'concert' })
+      );
+    });
+
+    await user.click(screen.getByRole('button', { name: /list view/i }));
+    expect(screen.getByTestId('events-collection')).toHaveAttribute('data-view', 'list');
+
+    await user.click(screen.getByRole('button', { name: /tech & startups/i }));
+    await waitFor(() => {
+      expect(eventsApi.searchEvents).toHaveBeenCalledWith(
+        expect.objectContaining({ category: 'conference' })
       );
     });
   });

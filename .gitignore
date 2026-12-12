@@ -18,6 +18,7 @@ htmlcov/
 node_modules/
 frontend/dist/
 frontend/build/
+*.tsbuildinfo
 *.log
 
 # IDE & OS

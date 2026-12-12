@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
+import AdminPage from './pages/AdminPage';
 import EventsDashboardPage from './pages/EventsDashboardPage';
 import LoginPage from './pages/LoginPage';
 import MyBookingsPage from './pages/MyBookingsPage';
@@ -36,9 +37,7 @@ export default function App() {
               path="/admin"
               element={
                 <ProtectedRoute requireAdmin>
-                  <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-8 text-center">
-                    <h1 className="text-2xl font-bold text-white">Admin Management</h1>
-                  </div>
+                  <AdminPage />
                 </ProtectedRoute>
               }
             />

@@ -26,7 +26,7 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
   const [category, setCategory] = useState(initialEvent?.category ?? 'concert');
   const [dateTime, setDateTime] = useState(toDatetimeLocalValue(initialEvent?.date_time));
   const [ticketPrice, setTicketPrice] = useState(
-    initialEvent ? String(Number(initialEvent.ticket_price)) : '50'
+    initialEvent ? String(Number(initialEvent.ticket_price)) : '500'
   );
   const [seatsAvailable, setSeatsAvailable] = useState(
     initialEvent ? String(initialEvent.seats_available) : '100'
@@ -186,7 +186,7 @@ export default function AdminEventModal({ initialEvent, onClose, onSave }: Admin
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="admin-event-price" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#777487]">
-                Ticket Price ($)
+                Ticket Price (&#8377;)
               </label>
               <input
                 id="admin-event-price"

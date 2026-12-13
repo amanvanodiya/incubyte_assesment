@@ -3,6 +3,7 @@ import { ArrowUpRight, Calendar, Flame, Heart, MapPin, Ticket, Users } from 'luc
 import { Link } from 'react-router-dom';
 import { useWishlist } from '../context/WishlistContext';
 import type { EventItem } from '../types';
+import { formatRupees } from '../utils/currency';
 import { getEventVisual } from '../utils/eventMedia';
 
 interface EventCardProps {
@@ -105,7 +106,7 @@ export default function EventCard({
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#ECEAF2] pt-4">
             <span className="font-display text-2xl font-bold text-[#252238]">
-              ${Number(event.ticket_price).toFixed(2)}
+              {formatRupees(event.ticket_price)}
             </span>
             <div className="flex items-center gap-2">
               <Link
@@ -221,7 +222,7 @@ export default function EventCard({
             From
           </span>
           <span className="font-display text-xl font-bold text-[#252238]">
-            ${Number(event.ticket_price).toFixed(2)}
+            {formatRupees(event.ticket_price)}
           </span>
         </div>
 

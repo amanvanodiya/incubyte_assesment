@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, Link } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import indexHtml from '../../index.html?raw';
+import vercelConfigRaw from '../../vercel.json?raw';
 import Navbar from '../components/Navbar';
 import ScrollToTop from '../components/ScrollToTop';
 import { AuthProvider } from '../context/AuthContext';
@@ -54,5 +55,15 @@ describe('Navigation Scroll & Favicon UX', () => {
 
   it('configures custom EventHub SVG favicon instead of default browser cache', () => {
     expect(indexHtml).toContain('href="/favicon.svg"');
+  });
+
+  it('configures Vercel SPA rewrite fallback to index.html for client-side routes', () => {
+    const parsed = JSON.parse(vercelConfigRaw) as {
+      rewrites?: Array<{ source: string; destination: string }>;
+    };
+    expect(parsed.rewrites).toContainEqual({
+      source: '/(.*)',
+      destination: '/index.html',
+    });
   });
 });

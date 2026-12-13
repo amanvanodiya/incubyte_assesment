@@ -3,6 +3,7 @@
 > **Good Times Start With Great Plans.**  
 > *Discover experiences. Find your people. Make memories.*
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel%20%2B%20Render%20%2B%20Neon-8155E8)](https://eventhub-aman.vercel.app)
 [![Backend Tests](https://img.shields.io/badge/Backend%20Tests-50%20Passed%20(97%25%20cov)-brightgreen)]()
 [![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-25%20Passed-brightgreen)]()
 [![Stack](https://img.shields.io/badge/Stack-FastAPI%20%7C%20PostgreSQL%20%7C%20React%20%7C%20Tailwind-8155E8)]()
@@ -12,7 +13,25 @@ A full-stack **Event Discovery & Ticket Booking Platform** built using strict **
 
 ---
 
+## Live Demo
+
+| Component | Platform | URL |
+|---|---|---|
+| **Frontend Web App (SPA)** | Vercel | **https://eventhub-aman.vercel.app** |
+| **Backend REST API (Swagger Docs)** | Render | **https://eventhub-api-wuzv.onrender.com/docs** |
+| **API Health Endpoint** | Render | https://eventhub-api-wuzv.onrender.com/api/health |
+| **PostgreSQL Database** | Neon | Managed Serverless PostgreSQL |
+
+> **Demo Credentials**:  
+> - **Standard User**: `user@eventhub.com` / `User@123` (or click **Fill Demo User** on Login)  
+> - **Admin User**: `admin@eventhub.com` / `Admin@123` (or click **Fill Admin** on Login)  
+>
+> *Note: The backend runs on Render's Free tier and spins down after 15 minutes of inactivity, so the first API call / sign-in after idle may take ~30–50 seconds to wake up.*
+
+---
+
 ## Table of Contents
+- [Live Demo](#live-demo)
 - [Key Features & Business Rules](#key-features--business-rules)
 - [System Architecture](#system-architecture)
 - [REST API Endpoints](#rest-api-endpoints)

@@ -23,6 +23,7 @@ import {
 } from '../api/eventsApi';
 import AdminEventModal from '../components/AdminEventModal';
 import type { EventFormInput, EventItem } from '../types';
+import { formatRupees } from '../utils/currency';
 
 type AdminStatusFilter = 'all' | 'upcoming' | 'sold_out' | 'past';
 type AdminTabKey = 'events' | 'capacity' | 'analytics';
@@ -449,7 +450,7 @@ export default function AdminPage() {
                         {new Date(event.date_time).toLocaleString()}
                       </td>
                       <td className="px-4 py-3.5 font-bold text-[#252238]">
-                        ${Number(event.ticket_price).toFixed(2)}
+                        {formatRupees(event.ticket_price)}
                       </td>
                       <td className="px-4 py-3.5 font-bold text-[#177245]">
                         {event.seats_available}
@@ -666,7 +667,7 @@ export default function AdminPage() {
                 <div className="rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] p-4">
                   <p className="text-xs font-semibold text-[#777487]">Average Ticket Price</p>
                   <p className="mt-1 font-display text-2xl font-bold text-[#252238]">
-                    ${metrics.avgPrice.toFixed(2)}
+                    {formatRupees(metrics.avgPrice)}
                   </p>
                 </div>
                 <div className="rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] p-4">

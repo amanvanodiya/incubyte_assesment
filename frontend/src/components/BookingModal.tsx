@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { bookTickets } from '../api/bookingsApi';
 import { getApiErrorMessage } from '../api/client';
 import type { BookingItem, EventItem } from '../types';
+import { formatRupees } from '../utils/currency';
 
 interface BookingModalProps {
   event: EventItem;
@@ -21,7 +22,7 @@ export default function BookingModal({ event, onClose, onBooked }: BookingModalP
 
   const unitPrice = Number(event.ticket_price);
   const safeTickets = Number.isFinite(tickets) ? tickets : 0;
-  const totalPrice = (unitPrice * safeTickets).toFixed(2);
+  const totalAmount = unitPrice * safeTickets;
 
   const adjustTickets = (delta: number) => {
     setTickets((prev) => Math.min(event.seats_available, Math.max(1, prev + delta)));
@@ -130,7 +131,7 @@ export default function BookingModal({ event, onClose, onBooked }: BookingModalP
                   <strong className="text-[#252238]">{confirmedBooking.tickets}</strong> ticket(s)
                 </span>
                 <span className="font-display text-base font-bold text-[#8155E8]">
-                  ${Number(confirmedBooking.total_price).toFixed(2)}
+                  {formatRupees(confirmedBooking.total_price)}
                 </span>
               </div>
             </div>
@@ -224,12 +225,12 @@ export default function BookingModal({ event, onClose, onBooked }: BookingModalP
               <div className="space-y-2 rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] p-4 text-sm">
                 <div className="flex items-center justify-between text-[#777487]">
                   <span>Price per ticket</span>
-                  <span className="font-semibold text-[#252238]">${unitPrice.toFixed(2)}</span>
+                  <span className="font-semibold text-[#252238]">{formatRupees(unitPrice)}</span>
                 </div>
                 <div className="flex items-center justify-between border-t border-[#ECEAF2] pt-2">
                   <span className="font-semibold text-[#252238]">Total Amount</span>
                   <span className="font-display text-2xl font-bold text-[#8155E8]">
-                    ${totalPrice}
+                    {formatRupees(totalAmount)}
                   </span>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Calendar, MapPin, Sparkles, Ticket } from 'lucide-react';
 import type { EventItem } from '../types';
+import { formatRupees } from '../utils/currency';
 import { getEventVisual } from '../utils/eventMedia';
 
 interface Ticket3DVisualProps {
@@ -12,7 +13,7 @@ export default function Ticket3DVisual({ event }: Ticket3DVisualProps) {
   const title = event?.name ?? 'Midnight Symphony Orchestra';
   const venue = event?.venue ?? 'Grand Symphony Hall';
   const code = event?.event_code ?? 'CON-2027-01';
-  const price = event ? `$${Number(event.ticket_price).toFixed(0)}` : '$65';
+  const price = event ? formatRupees(event.ticket_price, 0) : formatRupees(5525, 0);
   const dateLabel = event
     ? new Date(event.date_time).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
     : 'Upcoming';

@@ -7,6 +7,7 @@ import { fetchUpcomingEvents } from '../api/eventsApi';
 import { useAuth } from '../context/AuthContext';
 import { useWishlist } from '../context/WishlistContext';
 import type { BookingItem, EventItem } from '../types';
+import { formatRupees } from '../utils/currency';
 import { getEventVisual } from '../utils/eventMedia';
 
 type HubTab = 'all' | 'upcoming' | 'history' | 'saved';
@@ -220,7 +221,7 @@ export default function MyBookingsPage() {
                       </Link>
                       <p className="truncate text-xs text-[#777487]">{ev.venue}</p>
                       <p className="mt-0.5 text-xs font-bold text-[#8155E8]">
-                        ${Number(ev.ticket_price).toFixed(2)}
+                        {formatRupees(ev.ticket_price)}
                       </p>
                     </div>
                   </div>
@@ -332,7 +333,7 @@ export default function MyBookingsPage() {
                           {booking.tickets === 1 ? 'ticket' : 'tickets'}
                         </p>
                         <p className="font-display text-xl font-bold text-[#252238]">
-                          ${Number(booking.total_price).toFixed(2)}
+                          {formatRupees(booking.total_price)}
                         </p>
                       </div>
                     </div>

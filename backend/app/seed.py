@@ -19,7 +19,7 @@ SAMPLE_EVENTS: list[dict[str, object]] = [
         "venue": "Grand Symphony Hall",
         "category": "concert",
         "days_ahead": 7,
-        "ticket_price": Decimal("65.00"),
+        "ticket_price": Decimal("5525.00"),
         "seats_available": 120,
     },
     {
@@ -28,7 +28,7 @@ SAMPLE_EVENTS: list[dict[str, object]] = [
         "venue": "Tech Innovation Convention Center",
         "category": "conference",
         "days_ahead": 14,
-        "ticket_price": Decimal("149.00"),
+        "ticket_price": Decimal("12665.00"),
         "seats_available": 250,
     },
     {
@@ -37,7 +37,7 @@ SAMPLE_EVENTS: list[dict[str, object]] = [
         "venue": "Metro Olympic Stadium",
         "category": "sports",
         "days_ahead": 21,
-        "ticket_price": Decimal("85.00"),
+        "ticket_price": Decimal("7225.00"),
         "seats_available": 400,
     },
     {
@@ -46,7 +46,7 @@ SAMPLE_EVENTS: list[dict[str, object]] = [
         "venue": "Royal Lyric Theatre",
         "category": "theatre",
         "days_ahead": 10,
-        "ticket_price": Decimal("55.00"),
+        "ticket_price": Decimal("4675.00"),
         "seats_available": 80,
     },
     {
@@ -55,7 +55,7 @@ SAMPLE_EVENTS: list[dict[str, object]] = [
         "venue": "Botanical Amphitheatre",
         "category": "concert",
         "days_ahead": 30,
-        "ticket_price": Decimal("40.00"),
+        "ticket_price": Decimal("3400.00"),
         "seats_available": 0,
     },
 ]

@@ -17,6 +17,7 @@ import BookingModal from '../components/BookingModal';
 import EventCard from '../components/EventCard';
 import { useWishlist } from '../context/WishlistContext';
 import type { EventItem } from '../types';
+import { formatRupees } from '../utils/currency';
 import { getEventVisual } from '../utils/eventMedia';
 
 export default function EventDetailsPage() {
@@ -246,7 +247,7 @@ export default function EventDetailsPage() {
                   Standard Pass
                 </span>
                 <p className="font-display text-3xl font-bold text-[#252238]">
-                  ${Number(event.ticket_price).toFixed(2)}
+                  {formatRupees(event.ticket_price)}
                 </p>
               </div>
               <span
@@ -292,7 +293,7 @@ export default function EventDetailsPage() {
         <div>
           <span className="block text-[11px] font-medium text-[#777487]">From</span>
           <span className="font-display text-xl font-bold text-[#252238]">
-            ${Number(event.ticket_price).toFixed(2)}
+            {formatRupees(event.ticket_price)}
           </span>
         </div>
         <button

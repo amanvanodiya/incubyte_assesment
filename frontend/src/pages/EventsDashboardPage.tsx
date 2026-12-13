@@ -23,6 +23,7 @@ import EventCard from '../components/EventCard';
 import Ticket3DVisual from '../components/Ticket3DVisual';
 import { useAuth } from '../context/AuthContext';
 import type { EventItem, EventSearchParams } from '../types';
+import { formatRupees } from '../utils/currency';
 import { EXPLORE_CATEGORIES, getEventVisual } from '../utils/eventMedia';
 
 const EMPTY_FILTERS: EventSearchParams = {
@@ -280,7 +281,7 @@ export default function EventsDashboardPage() {
               <input
                 type="number"
                 min={0}
-                placeholder="Min $"
+                placeholder="Min ₹"
                 value={filters.min_price}
                 onChange={(e) => setFilters((f) => ({ ...f, min_price: e.target.value }))}
                 className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] px-3 py-2.5 text-sm text-[#252238] placeholder-[#A5A2B1] focus:border-[#8155E8] focus:bg-white focus:outline-none"
@@ -288,7 +289,7 @@ export default function EventsDashboardPage() {
               <input
                 type="number"
                 min={0}
-                placeholder="Max $"
+                placeholder="Max ₹"
                 value={filters.max_price}
                 onChange={(e) => setFilters((f) => ({ ...f, max_price: e.target.value }))}
                 className="w-full rounded-2xl border border-[#ECEAF2] bg-[#FAF9FF] px-3 py-2.5 text-sm text-[#252238] placeholder-[#A5A2B1] focus:border-[#8155E8] focus:bg-white focus:outline-none"
@@ -555,7 +556,7 @@ export default function EventsDashboardPage() {
                 <div>
                   <span className="block text-xs font-medium text-[#777487]">Starting Price</span>
                   <span className="font-display text-3xl font-bold text-[#8155E8]">
-                    ${Number(featuredEvent.ticket_price).toFixed(2)}
+                    {formatRupees(featuredEvent.ticket_price)}
                   </span>
                 </div>
                 <div>

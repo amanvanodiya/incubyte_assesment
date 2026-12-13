@@ -102,34 +102,37 @@ incubyte/
 ## Application Screenshots
 
 ### 1. Split-Screen Login & Demo Access
-![Login Page](screenshots/1.%20login%20page.png)
+![Login Page](screenshots/%281%29%20login%20page.png)
 
 ### 2. Homepage Hero & Discovery Dashboard
-![User Dashboard](screenshots/2.%20user%20dashbord.png)
+![User Dashboard](screenshots/%282%29%20user%20dsshbord.png)
 
 ### 3. Upcoming Events & Filters
-![Events Grid](screenshots/3.%20events.png)
+![Events Grid](screenshots/%283%29%20events.png)
 
 ### 4. Explore Categories
-![Categories](screenshots/4.%20categories.png)
+![Categories](screenshots/%284%29%20categories.png)
 
 ### 5. Personal Ticket Hub (`My Tickets`)
-![My Tickets](screenshots/5.%20my%20tickets.png)
+![My Tickets](screenshots/%285%29%20my%20tickets.png)
 
 ### 6. Event Details & Sticky Booking Card
-![View Event](screenshots/6.%20view%20event.png)
+![View Event Details](screenshots/%286%29%20view%20event%20details.png)
 
 ### 7. Ticket Booking & Digital Pass Confirmation
-![Book Event](screenshots/7.%20book%20event.png)
+![Book Ticket](screenshots/%287%29%20book%20ticket.png)
 
 ### 8. Admin Studio — Events & Inventory
-![Admin Dashboard Events](screenshots/8.%20admin%20dashbord-1.png)
+![Admin Dashboard Events](screenshots/%288%29%20admin%20dashbord-1.png)
 
 ### 9. Admin Studio — Seat Capacity Control Center
-![Admin Dashboard Capacity](screenshots/9.%20admin%20dashbord-2.png)
+![Admin Dashboard Capacity](screenshots/%289%29%20admin%20dashbord-2.png)
 
 ### 10. Admin Studio — Analytics & Upcoming Schedule
-![Admin Dashboard Analytics](screenshots/10.%20admin%20dashbord-3.png)
+![Admin Dashboard Analytics](screenshots/%2810%29%20admin%20dashbord-3.png)
+
+### 11. Admin Studio — Add Event Modal (INR & Future-Date Guard)
+![Add Event Modal](screenshots/%2811%29%20add%20event.png)
 
 ---
 

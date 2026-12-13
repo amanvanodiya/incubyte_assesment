@@ -3,8 +3,8 @@
 > **Good Times Start With Great Plans.**  
 > *Discover experiences. Find your people. Make memories.*
 
-[![Backend Tests](https://img.shields.io/badge/Backend%20Tests-49%20Passed%20(97%25%20cov)-brightgreen)]()
-[![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-24%20Passed-brightgreen)]()
+[![Backend Tests](https://img.shields.io/badge/Backend%20Tests-50%20Passed%20(97%25%20cov)-brightgreen)]()
+[![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-25%20Passed-brightgreen)]()
 [![Stack](https://img.shields.io/badge/Stack-FastAPI%20%7C%20PostgreSQL%20%7C%20React%20%7C%20Tailwind-8155E8)]()
 [![Workflow](https://img.shields.io/badge/TDD-Red--Green--Refactor-blueviolet)]()
 
@@ -205,11 +205,11 @@ Open `http://localhost:5173` in your browser.
 ## Running Tests & Test Report
 
 ```bash
-# Backend (49 tests, 97% coverage against real PostgreSQL test DB)
+# Backend (50 tests, 97% coverage against real PostgreSQL test DB)
 cd backend
 .\.venv\Scripts\pytest.exe --cov=app --cov-report=term-missing
 
-# Frontend (24 tests across 9 files + TypeScript & Vite production build)
+# Frontend (25 tests across 9 files + TypeScript & Vite production build)
 cd frontend
 npm test
 npm run build

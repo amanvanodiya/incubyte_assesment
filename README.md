@@ -4,7 +4,7 @@
 > *Discover experiences. Find your people. Make memories.*
 
 [![Backend Tests](https://img.shields.io/badge/Backend%20Tests-49%20Passed%20(97%25%20cov)-brightgreen)]()
-[![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-22%20Passed-brightgreen)]()
+[![Frontend Tests](https://img.shields.io/badge/Frontend%20Tests-24%20Passed-brightgreen)]()
 [![Stack](https://img.shields.io/badge/Stack-FastAPI%20%7C%20PostgreSQL%20%7C%20React%20%7C%20Tailwind-8155E8)]()
 [![Workflow](https://img.shields.io/badge/TDD-Red--Green--Refactor-blueviolet)]()
 
@@ -43,7 +43,7 @@ A full-stack **Event Discovery & Ticket Booking Platform** built using strict **
   - Enforces owner-only cancellation before event start, blocks double cancellation (`409 Conflict`), and atomically returns tickets to `seats_available`.
 
 ### Frontend SPA (React + TypeScript + Tailwind CSS)
-- **Light-Themed Editorial Design System**: Built on soft off-white (`#FAF9FF`) and white (`#FFFFFF`) surfaces with vibrant purple (`#8155E8`), pastel category accents, **Space Grotesk / Manrope / Plus Jakarta Sans** typography, and `prefers-reduced-motion`-aware animations.
+- **Light-Themed Editorial Design System**: Built on soft off-white (`#FAF9FF`) and white (`#FFFFFF`) surfaces with vibrant purple (`#8155E8`), pastel category accents, **Space Grotesk / Manrope / Plus Jakarta Sans** typography, **Indian Rupee (`₹` / `en-IN`)** pricing formatting (`formatRupees`), and `prefers-reduced-motion`-aware animations.
 - **Homepage & Event Discovery**: Hero section with interactive 3D digital ticket pass, white search/filter card with active filter chips, Grid/List view toggle, sorting controls, pastel category cards, Featured Event spotlight, and Why Choose Us highlights.
 - **Event Details & Digital Pass Booking**: Dedicated `/events/:id` landing page with sticky desktop booking card, mobile bottom CTA, wishlist bookmarking, share-link copy, purple progress indicator (**1. Select & Review → 2. Digital Pass**), and `#EVT-<id>` confirmation pass.
 - **Personal Ticket Hub (`/my-bookings`)**: Filterable tabs (**All Bookings**, **Upcoming Tickets**, **Past & Cancelled**, **Saved Events**) with future-only **Cancel** controls.
@@ -206,7 +206,7 @@ Open `http://localhost:5173` in your browser.
 cd backend
 .\.venv\Scripts\pytest.exe --cov=app --cov-report=term-missing
 
-# Frontend (22 tests across 8 files + TypeScript & Vite production build)
+# Frontend (24 tests across 9 files + TypeScript & Vite production build)
 cd frontend
 npm test
 npm run build
